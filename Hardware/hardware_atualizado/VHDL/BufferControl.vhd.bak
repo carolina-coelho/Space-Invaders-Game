@@ -1,0 +1,73 @@
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity BufferControl is
+port(
+--Input ports
+	load: in std_logic;
+	ACK : in std_logic;
+	clk : in std_logic;
+	RESET:in std_logic;
+--Output ports
+	Wreg  : out std_logic;
+	OBfree: out std_logic;
+	Dval  : out std_logic
+	);
+end BufferControl;
+
+architecture behavioral of BufferControl is
+
+type STATE_TYPE is (STATE_Start, STATE_Read_Data, STATE_Wait_ACK, STATE_Dval_0, STATE_Deliver);
+
+signal CurrentState, NextState : STATE_TYPE;
+
+begin 
+
+--Flip-Flop's
+CurrentState <= STATE_START when RESET = '1' else NextState when rising_edge(clk);
+
+--Generate Next State
+GenerateNextState:
+process (CurrentState,load, ACK)
+    begin 
+    case CurrentState is
+	 
+     when STATE_Start     => NextState <= STATE_Read_Data;
+                                            
+														  
+	  when STATE_Read_Data => if (load = '0') then
+																NextState <= STATE_Read_Data;
+															else 
+                                                NextState <= STATE_Wait_ACK;
+                                             end if;
+														  
+	  when STATE_Wait_ACK  => if (ACK = '0') then
+																NextState <= STATE_Wait_ACK;
+															else 
+                                                NextState <= STATE_Dval_0;
+                                             end if;
+															
+	  when STATE_Dval_0    => NextState <= STATE_Deliver;
+	  
+	  when STATE_Deliver   => NextState <= STATE_Start;
+	  
+														  
+end case;
+end process;
+
+--Generate outputs
+Wreg   	<= '1' when ( CurrentState = STATE_Deliver) 
+						
+					 else '0';
+
+OBfree	<= '1' when ( CurrentState = STATE_Start ) 
+					
+				    else '0';
+					 
+Dval     <= '1' when ( CurrentState = STATE_Read_Data )
+					
+					 else '0';
+						
+						
+end behavioral;						
+					

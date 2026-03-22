@@ -1,0 +1,556 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/simulation/modelsim
+Eadder4bits
+Z1 w1718202881
+Z2 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z3 DPx4 ieee 14 std_logic_1164 0 22 eNV`TJ_GofJTzYa?f<@Oe1
+R0
+Z4 8C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/adder4bits.vhd
+Z5 FC:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/adder4bits.vhd
+l0
+L4
+VB>@CTh^X[Jc4ZgcWUX^KK0
+!s100 OlL`6]7h_25XI3fjCTJUR3
+Z6 OV;C;10.5b;63
+31
+Z7 !s110 1718294948
+!i10b 1
+Z8 !s108 1718294948.000000
+Z9 !s90 -reportprogress|300|-93|-work|work|C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/adder4bits.vhd|
+Z10 !s107 C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/adder4bits.vhd|
+!i113 1
+Z11 o-93 -work work
+Z12 tExplicit 1 CvgOpt 0
+Astructural
+R2
+R3
+DEx4 work 10 adder4bits 0 22 B>@CTh^X[Jc4ZgcWUX^KK0
+l31
+L16
+V^7A<aOB7Q`;N2Yccjc]mo1
+!s100 nh=2LcN^C6BlQ^:dHPGEV1
+R6
+31
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12
+Eaddersubtractor
+Z13 w1718215724
+R2
+R3
+R0
+Z14 8C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/ADDERSubtractor.vhd
+Z15 FC:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/ADDERSubtractor.vhd
+l0
+L4
+VILoJ7_bo^^ofmo9VNO5kL3
+!s100 9MSIK_RXZaUa_C`z]iKX]1
+R6
+31
+Z16 !s110 1718294947
+!i10b 1
+Z17 !s108 1718294947.000000
+Z18 !s90 -reportprogress|300|-93|-work|work|C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/ADDERSubtractor.vhd|
+Z19 !s107 C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/ADDERSubtractor.vhd|
+!i113 1
+R11
+R12
+Astructural
+R2
+R3
+DEx4 work 15 addersubtractor 0 22 ILoJ7_bo^^ofmo9VNO5kL3
+l34
+L17
+VTIIAQd3N9`EnLR]df9iH31
+!s100 mG^zXNIjQHFzFP1EOLAZk1
+R6
+31
+R16
+!i10b 1
+R17
+R18
+R19
+!i113 1
+R11
+R12
+Ecounter_mac
+R1
+R2
+R3
+R0
+Z20 8C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/COUNTER_MAC.vhd
+Z21 FC:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/COUNTER_MAC.vhd
+l0
+L4
+Vf82<QVkd<AiJ10SGUYWE62
+!s100 CSGQ=mnAjF6KflMb:cho>1
+R6
+31
+R7
+!i10b 1
+R8
+Z22 !s90 -reportprogress|300|-93|-work|work|C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/COUNTER_MAC.vhd|
+Z23 !s107 C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/COUNTER_MAC.vhd|
+!i113 1
+R11
+R12
+Astructural
+R2
+R3
+DEx4 work 11 counter_mac 0 22 f82<QVkd<AiJ10SGUYWE62
+l46
+L16
+V<6HW@_ho7G:0II25`SNhc1
+!s100 h8>P3ZWXch8Jb^:0OE`bL0
+R6
+31
+R7
+!i10b 1
+R8
+R22
+R23
+!i113 1
+R11
+R12
+Ecounterup
+R1
+R2
+R3
+R0
+Z24 8C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/counterUp.vhd
+Z25 FC:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/counterUp.vhd
+l0
+L4
+VM6VVTaLXMMNQ;j`_EZ59`0
+!s100 M>aN^JhlRZCOMPohVVT^l3
+R6
+31
+R7
+!i10b 1
+R8
+Z26 !s90 -reportprogress|300|-93|-work|work|C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/counterUp.vhd|
+Z27 !s107 C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/counterUp.vhd|
+!i113 1
+R11
+R12
+Astructural
+R2
+R3
+DEx4 work 9 counterup 0 22 M6VVTaLXMMNQ;j`_EZ59`0
+l56
+L16
+VVRS0oSdT<Q92zh^1O?G:E1
+!s100 SB[TIKzNGz6ho:O1_PcfL3
+R6
+31
+R7
+!i10b 1
+R8
+R26
+R27
+!i113 1
+R11
+R12
+Eequal
+R1
+R2
+R3
+R0
+Z28 8C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/EQUAL.vhd
+Z29 FC:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/EQUAL.vhd
+l0
+L4
+VEjM`020eP02ok:<bkl4:M1
+!s100 [nTBgVG7Of8kD98VTfHTB3
+R6
+31
+R7
+!i10b 1
+R8
+Z30 !s90 -reportprogress|300|-93|-work|work|C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/EQUAL.vhd|
+Z31 !s107 C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/EQUAL.vhd|
+!i113 1
+R11
+R12
+Astructural
+R2
+R3
+DEx4 work 5 equal 0 22 EjM`020eP02ok:<bkl4:M1
+l14
+L13
+Vhb@ER^;AC4AanPF1AD0jU2
+!s100 6QFQGS<ANdJ[d;[UJARzk3
+R6
+31
+R7
+!i10b 1
+R8
+R30
+R31
+!i113 1
+R11
+R12
+Efa
+R1
+R2
+R3
+R0
+Z32 8C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/FA.vhd
+Z33 FC:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/FA.vhd
+l0
+L4
+VJ@kO_ER0[UYRM[[f32dDQ2
+!s100 0cbS_`8CTA4=0eb5]26O=0
+R6
+31
+R7
+!i10b 1
+R8
+Z34 !s90 -reportprogress|300|-93|-work|work|C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/FA.vhd|
+Z35 !s107 C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/FA.vhd|
+!i113 1
+R11
+R12
+Astructural
+R2
+R3
+DEx4 work 2 fa 0 22 J@kO_ER0[UYRM[[f32dDQ2
+l33
+L16
+VnaCCVUHB3MM=`?J^BY=B[3
+!s100 Uak?l;0`TZN[oE=T]QMe72
+R6
+31
+R7
+!i10b 1
+R8
+R34
+R35
+!i113 1
+R11
+R12
+Effd
+R1
+R2
+R3
+R0
+Z36 8C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/FFD.vhd
+Z37 FC:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/FFD.vhd
+l0
+L4
+VlLnJhUY99`]7^:0M0ZT@z3
+!s100 7zIA7N0c8k?G4DH:]Q7>;3
+R6
+31
+R7
+!i10b 1
+R8
+Z38 !s90 -reportprogress|300|-93|-work|work|C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/FFD.vhd|
+Z39 !s107 C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/FFD.vhd|
+!i113 1
+R11
+R12
+Alogicfunction
+R2
+R3
+DEx4 work 3 ffd 0 22 lLnJhUY99`]7^:0M0ZT@z3
+l16
+L14
+VXLGJhA0YLNkWk3eiz=LFX0
+!s100 EbhLHDh93W5h:OfQP8>M81
+R6
+31
+R7
+!i10b 1
+R8
+R38
+R39
+!i113 1
+R11
+R12
+Eha
+Z40 w1718202882
+R2
+R3
+R0
+Z41 8C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/HA.vhd
+Z42 FC:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/HA.vhd
+l0
+L4
+VTKP_<Q@H_S5]E<]K4ZnOJ2
+!s100 A5EB4hil<A15FN6KLIW9T2
+R6
+31
+R16
+!i10b 1
+R17
+Z43 !s90 -reportprogress|300|-93|-work|work|C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/HA.vhd|
+Z44 !s107 C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/HA.vhd|
+!i113 1
+R11
+R12
+Astructural
+R2
+R3
+DEx4 work 2 ha 0 22 TKP_<Q@H_S5]E<]K4ZnOJ2
+l16
+L15
+VzaJ>LoFO9eClFGbZ9fZ`E0
+!s100 54a4Z7]nf103<72]z2?<00
+R6
+31
+R16
+!i10b 1
+R17
+R43
+R44
+!i113 1
+R11
+R12
+Emac
+Z45 w1718294909
+R2
+R3
+R0
+Z46 8C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/MAC.vhd
+Z47 FC:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/MAC.vhd
+l0
+L4
+V<hS?HmDIF@WbaKnC?WMZN0
+!s100 CAhm>7^=3NWBg8Hjd[HBJ0
+R6
+31
+R16
+!i10b 1
+R17
+Z48 !s90 -reportprogress|300|-93|-work|work|C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/MAC.vhd|
+Z49 !s107 C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/MAC.vhd|
+!i113 1
+R11
+R12
+Astructural
+R2
+R3
+DEx4 work 3 mac 0 22 <hS?HmDIF@WbaKnC?WMZN0
+l84
+L19
+VIczGH5QzZhabF5zNZkzXe3
+!s100 n0Jka5dnWo^WU6]PCOVC=3
+R6
+31
+R16
+!i10b 1
+R17
+R48
+R49
+!i113 1
+R11
+R12
+Emac_tb
+Z50 w1718288581
+R2
+R3
+R0
+Z51 8C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/MAC_TB.vhd
+Z52 FC:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/MAC_TB.vhd
+l0
+L4
+VU^]8]2j9d7jf?:[IU9h<^1
+!s100 VgCU;LXdbai1cofL9]TS;2
+R6
+32
+Z53 !s110 1718294966
+!i10b 1
+Z54 !s108 1718294966.000000
+Z55 !s90 -reportprogress|300|-work|work|C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/MAC_TB.vhd|
+Z56 !s107 C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/MAC_TB.vhd|
+!i113 1
+Z57 o-work work
+R12
+Amac
+R2
+R3
+DEx4 work 6 mac_tb 0 22 U^]8]2j9d7jf?:[IU9h<^1
+l31
+L7
+Vf[6;Qb<ZTk^ZDg5O>]0ZY1
+!s100 >z;R>;cmF`R8608GD@==^2
+R6
+32
+R53
+!i10b 1
+R54
+R55
+R56
+!i113 1
+R57
+R12
+Emux2_1_3bit
+Z58 w1718202883
+R2
+R3
+R0
+Z59 8C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/MUX2_1_3bit.vhd
+Z60 FC:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/MUX2_1_3bit.vhd
+l0
+L4
+VV=cN``Y:LR<HlKO[:P@4M2
+!s100 59mIIk]WZTmmLaDUfQJN71
+R6
+31
+R16
+!i10b 1
+R17
+Z61 !s90 -reportprogress|300|-93|-work|work|C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/MUX2_1_3bit.vhd|
+Z62 !s107 C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/MUX2_1_3bit.vhd|
+!i113 1
+R11
+R12
+Astructure
+R2
+R3
+DEx4 work 11 mux2_1_3bit 0 22 V=cN``Y:LR<HlKO[:P@4M2
+l18
+L15
+VbzKYB5C[<okP]QG;K0dNi1
+!s100 LjfYF0bDdg_N7STfho2z[3
+R6
+31
+R16
+!i10b 1
+R17
+R61
+R62
+!i113 1
+R11
+R12
+Emux2_1_4bit
+R58
+R2
+R3
+R0
+Z63 8C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/MUX2_1_4bit.vhd
+Z64 FC:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/MUX2_1_4bit.vhd
+l0
+L4
+V0R8^HhIRXahhh<JY_aJ4H3
+!s100 Y@RdZgQRF28]AflcU952T1
+R6
+31
+R16
+!i10b 1
+R17
+Z65 !s90 -reportprogress|300|-93|-work|work|C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/MUX2_1_4bit.vhd|
+Z66 !s107 C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/MUX2_1_4bit.vhd|
+!i113 1
+R11
+R12
+Astructure
+R2
+R3
+DEx4 work 11 mux2_1_4bit 0 22 0R8^HhIRXahhh<JY_aJ4H3
+l18
+L15
+VYWH?ZTFJkAFXP<L59zUca3
+!s100 c4;MC1A`MJ6bjmholgTmE1
+R6
+31
+R16
+!i10b 1
+R17
+R65
+R66
+!i113 1
+R11
+R12
+Eor_labb
+R58
+R2
+R3
+R0
+Z67 8C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/OR_LABb.vhd
+Z68 FC:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/OR_LABb.vhd
+l0
+L4
+VgM?YGiJk2iI@z1nfKN0Y21
+!s100 j5XflC?4P<Se3_7`i9eVR3
+R6
+31
+R16
+!i10b 1
+Z69 !s108 1718294946.000000
+Z70 !s90 -reportprogress|300|-93|-work|work|C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/OR_LABb.vhd|
+Z71 !s107 C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/OR_LABb.vhd|
+!i113 1
+R11
+R12
+Alogicfunction
+R2
+R3
+DEx4 work 7 or_labb 0 22 gM?YGiJk2iI@z1nfKN0Y21
+l10
+L9
+V`]JjWzR4Ucnae63`_l8Rf2
+!s100 EZ2?BmZP__GgLWaBjQ<9`1
+R6
+31
+R16
+!i10b 1
+R69
+R70
+R71
+!i113 1
+R11
+R12
+Ereg
+R58
+R2
+R3
+R0
+Z72 8C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/REG.vhd
+Z73 FC:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/REG.vhd
+l0
+L4
+VbL@]VbZ>Q40coBFY8>Tec3
+!s100 X?93`[_^S5_eH;Jh_JOAS0
+R6
+31
+R16
+!i10b 1
+R17
+Z74 !s90 -reportprogress|300|-93|-work|work|C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/REG.vhd|
+Z75 !s107 C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Hardware/hardware_atualizado/VHDL/REG.vhd|
+!i113 1
+R11
+R12
+Astructural
+R2
+R3
+DEx4 work 3 reg 0 22 bL@]VbZ>Q40coBFY8>Tec3
+l29
+L15
+VeGT47koBBzg66CQJ21Io91
+!s100 AH5=k26Si[QPV7YQ^Go=B1
+R6
+31
+R16
+!i10b 1
+R17
+R74
+R75
+!i113 1
+R11
+R12

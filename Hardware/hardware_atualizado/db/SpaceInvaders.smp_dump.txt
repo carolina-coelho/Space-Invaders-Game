@@ -1,0 +1,51 @@
+
+State Machine - |spaceInvaders2|SSC:U4|Score_dispatcher:U2|CurrentState
+Name CurrentState.STATE_NOTIFICATION CurrentState.STATE_RECIVE CurrentState.STATE_START 
+CurrentState.STATE_START 0 0 0 
+CurrentState.STATE_RECIVE 0 1 1 
+CurrentState.STATE_NOTIFICATION 1 0 1 
+
+State Machine - |spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Serial_Control:U1|CurrentState
+Name CurrentState.STATE_Protocol CurrentState.STATE_Done CurrentState.STATE_FinalTrama CurrentState.STATE_Data CurrentState.STATE_Start 
+CurrentState.STATE_Start 0 0 0 0 0 
+CurrentState.STATE_Data 0 0 0 1 1 
+CurrentState.STATE_FinalTrama 0 0 1 0 1 
+CurrentState.STATE_Done 0 1 0 0 1 
+CurrentState.STATE_Protocol 1 0 0 0 1 
+
+State Machine - |spaceInvaders2|SLCDC:U3|LCD_dispatcher:U2|CurrentState
+Name CurrentState.STATE_NOTIFICATION CurrentState.STATE_RECIVE CurrentState.STATE_START 
+CurrentState.STATE_START 0 0 0 
+CurrentState.STATE_RECIVE 0 1 1 
+CurrentState.STATE_NOTIFICATION 1 0 1 
+
+State Machine - |spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Serial_Control:U1|CurrentState
+Name CurrentState.STATE_Protocol CurrentState.STATE_Done CurrentState.STATE_FinalTrama CurrentState.STATE_Data CurrentState.STATE_Start 
+CurrentState.STATE_Start 0 0 0 0 0 
+CurrentState.STATE_Data 0 0 0 1 1 
+CurrentState.STATE_FinalTrama 0 0 1 0 1 
+CurrentState.STATE_Done 0 1 0 0 1 
+CurrentState.STATE_Protocol 1 0 0 0 1 
+
+State Machine - |spaceInvaders2|keyBoardReader:U1|outputBuffer:U3|BufferControl:U1|CurrentState
+Name CurrentState.STATE_Validation CurrentState.STATE_Dval CurrentState.STATE_wreg CurrentState.STATE_Start 
+CurrentState.STATE_Start 0 0 0 0 
+CurrentState.STATE_wreg 0 0 1 1 
+CurrentState.STATE_Dval 0 1 0 1 
+CurrentState.STATE_Validation 1 0 0 1 
+
+State Machine - |spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|Ring_Buffer_Control:U1|CurrentState
+Name CurrentState.STATE_Read CurrentState.STATE_Enable_Read CurrentState.STATE_Data_Accept CurrentState.STATE_Write CurrentState.STATE_Enable_Write CurrentState.STATE_Select_Write CurrentState.STATE_Start 
+CurrentState.STATE_Start 0 0 0 0 0 0 0 
+CurrentState.STATE_Select_Write 0 0 0 0 0 1 1 
+CurrentState.STATE_Enable_Write 0 0 0 0 1 0 1 
+CurrentState.STATE_Write 0 0 0 1 0 0 1 
+CurrentState.STATE_Data_Accept 0 0 1 0 0 0 1 
+CurrentState.STATE_Enable_Read 0 1 0 0 0 0 1 
+CurrentState.STATE_Read 1 0 0 0 0 0 1 
+
+State Machine - |spaceInvaders2|keyBoardReader:U1|keyDecode:U1|Key_Control:U1|CurrentState
+Name CurrentState.STATE_VALIDATION CurrentState.STATE_WARNNING CurrentState.STATE_SCAN 
+CurrentState.STATE_SCAN 0 0 0 
+CurrentState.STATE_WARNNING 0 1 1 
+CurrentState.STATE_VALIDATION 1 0 1 

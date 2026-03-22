@@ -1,0 +1,49 @@
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity COUNTER_MAC is
+Port(
+--Input Ports
+	D     : in std_logic_vector (3 downto 0);
+	CE    : in std_logic; 
+	CLK  : in std_logic;
+	reset : in std_logic;
+--Output Ports
+	Q     : out std_logic_vector (3 downto 0)
+	);
+end COUNTER_MAC;	
+
+architecture structural of COUNTER_MAC is 
+
+component adder4bits is
+port(
+--Input ports
+  A: in std_logic_vector (3 downto 0);
+  B: in std_logic_vector (3 downto 0);
+  Ci: in std_logic;
+--Output port
+  S : out std_logic_vector (3 downto 0);
+  Co: out std_logic
+  );
+end component;
+
+component REG is
+Port(
+--Input Ports
+	Y    : in std_logic_vector (3 downto 0);
+	reset: in std_logic;
+	CLK  : in std_logic;
+--Output Ports
+	Q  : out std_logic_vector (3 downto 0)
+	);
+end component;
+
+SIGNAL sADDER: std_logic_vector (3 downto 0);
+SIGNAL sQ    : std_logic_vector (3 downto 0);
+
+begin
+U1: adder4bits  port map (A => sQ         ,B(3 downto 1) => "000", B(0) => CE, S=> sADDER, Ci => '0');
+U3: REG         port map (Y=> sADDER  , CLK => CLK     , reset => reset   , Q =>  sQ   );
+Q  <= sQ;
+
+end structural;

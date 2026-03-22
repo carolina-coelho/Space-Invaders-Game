@@ -1,0 +1,48 @@
+transcript on
+if {[file exists rtl_work]} {
+	vdel -lib rtl_work -all
+}
+vlib rtl_work
+vmap work rtl_work
+
+vcom -93 -work work {C:/LIC/VHDL/scoreDisplay.vhd}
+vcom -93 -work work {C:/LIC/VHDL/spaceInvaders2.vhd}
+vcom -93 -work work {C:/LIC/VHDL/UsbPort.vhd}
+vcom -93 -work work {C:/LIC/VHDL/SSC.vhd}
+vcom -93 -work work {C:/LIC/VHDL/SLCDC.vhd}
+vcom -93 -work work {C:/LIC/VHDL/SHIFT_REG_SSC.vhd}
+vcom -93 -work work {C:/LIC/VHDL/SHIFT_REG.vhd}
+vcom -93 -work work {C:/LIC/VHDL/Serial_ReceiverSSC.vhd}
+vcom -93 -work work {C:/LIC/VHDL/Serial_Receiver.vhd}
+vcom -93 -work work {C:/LIC/VHDL/Serial_Control.vhd}
+vcom -93 -work work {C:/LIC/VHDL/Score_dispatcher.vhd}
+vcom -93 -work work {C:/LIC/VHDL/ringBuffer.vhd}
+vcom -93 -work work {C:/LIC/VHDL/Ring_Buffer_Control.vhd}
+vcom -93 -work work {C:/LIC/VHDL/reg_4bit.vhd}
+vcom -93 -work work {C:/LIC/VHDL/REG.vhd}
+vcom -93 -work work {C:/LIC/VHDL/RAM.vhd}
+vcom -93 -work work {C:/LIC/VHDL/Parity_Check.vhd}
+vcom -93 -work work {C:/LIC/VHDL/outputRegister.vhd}
+vcom -93 -work work {C:/LIC/VHDL/outputBuffer.vhd}
+vcom -93 -work work {C:/LIC/VHDL/MUX4_1.vhd}
+vcom -93 -work work {C:/LIC/VHDL/MUX2_1_4bit.vhd}
+vcom -93 -work work {C:/LIC/VHDL/MUX2_1_3bit.vhd}
+vcom -93 -work work {C:/LIC/VHDL/MAC.vhd}
+vcom -93 -work work {C:/LIC/VHDL/LCD_dispatcher.vhd}
+vcom -93 -work work {C:/LIC/VHDL/keyScan.vhd}
+vcom -93 -work work {C:/LIC/VHDL/KeyDecode.vhd}
+vcom -93 -work work {C:/LIC/VHDL/keyBoardReader.vhd}
+vcom -93 -work work {C:/LIC/VHDL/Key_Control.vhd}
+vcom -93 -work work {C:/LIC/VHDL/HA.vhd}
+vcom -93 -work work {C:/LIC/VHDL/FFD.vhd}
+vcom -93 -work work {C:/LIC/VHDL/FA.vhd}
+vcom -93 -work work {C:/LIC/VHDL/EQUAL.vhd}
+vcom -93 -work work {C:/LIC/VHDL/decoder.vhd}
+vcom -93 -work work {C:/LIC/VHDL/dec2hex.vhd}
+vcom -93 -work work {C:/LIC/VHDL/dec_3_8.vhd}
+vcom -93 -work work {C:/LIC/VHDL/counterUp.vhd}
+vcom -93 -work work {C:/LIC/VHDL/COUNTER_MAC.vhd}
+vcom -93 -work work {C:/LIC/VHDL/COUNTER.vhd}
+vcom -93 -work work {C:/LIC/VHDL/BufferControl.vhd}
+vcom -93 -work work {C:/LIC/VHDL/adder4bits.vhd}
+

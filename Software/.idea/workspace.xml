@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="c9ed3c9b-413b-429e-b60b-98517a3882ae" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/libraries/SpaceInvadersGame__2_.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/COIN.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/usbPort.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/usbPort__2_.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Simul.properties" beforeDir="false" afterPath="$PROJECT_DIR$/Simul.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Trabalho-Lic-Software.iml" beforeDir="false" afterPath="$PROJECT_DIR$/Trabalho-Lic-Software.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/APP$Invaders.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/APP$Invaders.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/APP$SpaceShip.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/APP$SpaceShip.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/APP$State.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/APP$State.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/APP.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/APP.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/APPKt.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/APPKt.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/LCD.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/LCD.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/LCDKt.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/LCDKt.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/META-INF/Trabalho-Lic-Software.kotlin_module" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/META-INF/Trabalho-Lic-Software.kotlin_module" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/ScoreDisplay.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/ScoreDisplay.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/ScoreDisplayKt.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/ScoreDisplayKt.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/SerialEmitter$Destination.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/SerialEmitter$Destination.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/SerialEmitter.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/SerialEmitter.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/SerialEmitterKt.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/SerialEmitterKt.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/TUI.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/TUI.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/TUIKt.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/Trabalho-Lic-Software/TUIKt.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/APP.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/APP.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/HAL.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/HAL.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/LCD.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/LCD.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/ScoreDisplay.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/ScoreDisplay.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/SerialEmitter.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/SerialEmitter.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/TUI.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/TUI.kt" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitToolBoxStore">
+    <option name="projectConfigVersion" value="5" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0
+}</component>
+  <component name="ProjectId" id="2hYLxr9XZTm2qmg5sLMyZ5MKebu" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Software&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/LEIC2324/2_semestre/LIC/Space_Invaders_3/Software/Trabalho-Lic-Software&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;project.propCompiler&quot;
+  }
+}</component>
+  <component name="RunManager" selected="Kotlin.APPKt">
+    <configuration name="APPKt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="APPKt" />
+      <module name="Trabalho-Lic-Software" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="KBDKt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="KBDKt" />
+      <module name="Trabalho-Lic-Software" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ScoreDisplayKt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="ScoreDisplayKt" />
+      <module name="Trabalho-Lic-Software" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="TUIKt" type="JetRunConfigurationType" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="TUIKt" />
+      <module name="Trabalho-Lic-Software" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Kotlin.APPKt" />
+        <item itemvalue="Kotlin.TUIKt" />
+        <item itemvalue="Kotlin.KBDKt" />
+        <item itemvalue="Kotlin.ScoreDisplayKt" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="c9ed3c9b-413b-429e-b60b-98517a3882ae" name="Changes" comment="" />
+      <created>1717766313668</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1717766313668</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/LCD.kt</url>
+          <line>188</line>
+          <option name="timeStamp" value="13" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>

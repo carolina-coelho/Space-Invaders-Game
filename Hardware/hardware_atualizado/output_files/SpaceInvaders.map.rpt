@@ -1,0 +1,564 @@
+Analysis & Synthesis report for SpaceInvaders
+Wed May 29 17:35:18 2024
+Quartus Prime Version 19.1.0 Build 670 09/22/2019 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. State Machine - |keyDecode|Key_Control:U1|CurrentState
+  9. General Register Statistics
+ 10. Inverted Register Statistics
+ 11. Port Connectivity Checks: "keyScan:U2|decoder:U2"
+ 12. Port Connectivity Checks: "keyScan:U2|counterUp:U1|REG:U3|FFD:F0"
+ 13. Port Connectivity Checks: "keyScan:U2|counterUp:U1|REG:U3|FFD:F1"
+ 14. Port Connectivity Checks: "keyScan:U2|counterUp:U1|REG:U3|FFD:F2"
+ 15. Port Connectivity Checks: "keyScan:U2|counterUp:U1|REG:U3|FFD:F3"
+ 16. Port Connectivity Checks: "keyScan:U2|counterUp:U1|MUX2_1_4bit:U2"
+ 17. Port Connectivity Checks: "keyScan:U2|counterUp:U1|adder4bits:U1"
+ 18. Port Connectivity Checks: "keyScan:U2|counterUp:U1"
+ 19. Post-Synthesis Netlist Statistics for Top Partition
+ 20. Elapsed Time Per Partition
+ 21. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2019  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                     ;
++------------------------------------+---------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Wed May 29 17:35:18 2024       ;
+; Quartus Prime Version              ; 19.1.0 Build 670 09/22/2019 SJ Lite Edition ;
+; Revision Name                      ; SpaceInvaders                               ;
+; Top-level Entity Name              ; keyDecode                                   ;
+; Family                             ; MAX 10                                      ;
+; Total logic elements               ; 15                                          ;
+;     Total combinational functions  ; 15                                          ;
+;     Dedicated logic registers      ; 7                                           ;
+; Total registers                    ; 7                                           ;
+; Total pins                         ; 15                                          ;
+; Total virtual pins                 ; 0                                           ;
+; Total memory bits                  ; 0                                           ;
+; Embedded Multiplier 9-bit elements ; 0                                           ;
+; Total PLLs                         ; 0                                           ;
+; UFM blocks                         ; 0                                           ;
+; ADC blocks                         ; 0                                           ;
++------------------------------------+---------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                           ; Setting            ; Default Value      ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                           ; 10M50DAF484C6GES   ;                    ;
+; Top-level entity name                                            ; KeyDecode          ; SpaceInvaders      ;
+; Family name                                                      ; MAX 10             ; Cyclone V          ;
+; Use smart compilation                                            ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                      ; Off                ; Off                ;
+; Restructure Multiplexers                                         ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                ; Off                ;
+; Preserve fewer node names                                        ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable             ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto               ; Auto               ;
+; Safe State Machine                                               ; Off                ; Off                ;
+; Extract Verilog State Machines                                   ; On                 ; On                 ;
+; Extract VHDL State Machines                                      ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                 ; On                 ;
+; Parallel Synthesis                                               ; On                 ; On                 ;
+; DSP Block Balancing                                              ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                               ; On                 ; On                 ;
+; Power-Up Don't Care                                              ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                ; Off                ;
+; Remove Duplicate Registers                                       ; On                 ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                ; Off                ;
+; Ignore SOFT Buffers                                              ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                ; Off                ;
+; Optimization Technique                                           ; Balanced           ; Balanced           ;
+; Carry Chain Length                                               ; 70                 ; 70                 ;
+; Auto Carry Chains                                                ; On                 ; On                 ;
+; Auto Open-Drain Pins                                             ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                ; Off                ;
+; Auto ROM Replacement                                             ; On                 ; On                 ;
+; Auto RAM Replacement                                             ; On                 ; On                 ;
+; Auto DSP Block Replacement                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                 ; On                 ;
+; Strict RAM Replacement                                           ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                ; Off                ;
+; Auto RAM Block Balancing                                         ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                ; Off                ;
+; Auto Resource Sharing                                            ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                ; Off                ;
+; Timing-Driven Synthesis                                          ; On                 ; On                 ;
+; Report Parameter Settings                                        ; On                 ; On                 ;
+; Report Source Assignments                                        ; On                 ; On                 ;
+; Report Connectivity Checks                                       ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                ; Off                ;
+; Synchronization Register Chain Length                            ; 2                  ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                ; 100                ;
+; Clock MUX Protection                                             ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                ; Off                ;
+; Block Design Naming                                              ; Auto               ; Auto               ;
+; SDC constraint protection                                        ; Off                ; Off                ;
+; Synthesis Effort                                                 ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                 ; On                 ;
++------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 16          ;
+; Maximum allowed            ; 16          ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 16          ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processors 2-16        ;   0.0%      ;
++----------------------------+-------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                             ;
++----------------------------------+-----------------+-----------------+-------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type       ; File Name with Absolute Path                                      ; Library ;
++----------------------------------+-----------------+-----------------+-------------------------------------------------------------------+---------+
+; VHDL/REG.vhd                     ; yes             ; User VHDL File  ; D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/REG.vhd         ;         ;
+; VHDL/MUX4_1.vhd                  ; yes             ; User VHDL File  ; D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/MUX4_1.vhd      ;         ;
+; VHDL/MUX2_1_4bit.vhd             ; yes             ; User VHDL File  ; D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/MUX2_1_4bit.vhd ;         ;
+; VHDL/keyScan.vhd                 ; yes             ; User VHDL File  ; D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/keyScan.vhd     ;         ;
+; VHDL/KeyDecode.vhd               ; yes             ; User VHDL File  ; D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/KeyDecode.vhd   ;         ;
+; VHDL/Key_Control.vhd             ; yes             ; User VHDL File  ; D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/Key_Control.vhd ;         ;
+; VHDL/HA.vhd                      ; yes             ; User VHDL File  ; D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/HA.vhd          ;         ;
+; VHDL/FFD.vhd                     ; yes             ; User VHDL File  ; D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/FFD.vhd         ;         ;
+; VHDL/FA.vhd                      ; yes             ; User VHDL File  ; D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/FA.vhd          ;         ;
+; VHDL/decoder.vhd                 ; yes             ; User VHDL File  ; D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/decoder.vhd     ;         ;
+; VHDL/counterUp.vhd               ; yes             ; User VHDL File  ; D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/counterUp.vhd   ;         ;
+; VHDL/adder4bits.vhd              ; yes             ; User VHDL File  ; D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/adder4bits.vhd  ;         ;
++----------------------------------+-----------------+-----------------+-------------------------------------------------------------------+---------+
+
+
++------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                            ;
++---------------------------------------------+--------------------------+
+; Resource                                    ; Usage                    ;
++---------------------------------------------+--------------------------+
+; Estimated Total logic elements              ; 15                       ;
+;                                             ;                          ;
+; Total combinational functions               ; 15                       ;
+; Logic element usage by number of LUT inputs ;                          ;
+;     -- 4 input functions                    ; 8                        ;
+;     -- 3 input functions                    ; 3                        ;
+;     -- <=2 input functions                  ; 4                        ;
+;                                             ;                          ;
+; Logic elements by mode                      ;                          ;
+;     -- normal mode                          ; 15                       ;
+;     -- arithmetic mode                      ; 0                        ;
+;                                             ;                          ;
+; Total registers                             ; 7                        ;
+;     -- Dedicated logic registers            ; 7                        ;
+;     -- I/O registers                        ; 0                        ;
+;                                             ;                          ;
+; I/O pins                                    ; 15                       ;
+;                                             ;                          ;
+; Embedded Multiplier 9-bit elements          ; 0                        ;
+;                                             ;                          ;
+; Maximum fan-out node                        ; keyScan:U2|MUX4_1:U3|Y~1 ;
+; Maximum fan-out                             ; 7                        ;
+; Total fan-out                               ; 89                       ;
+; Average fan-out                             ; 1.71                     ;
++---------------------------------------------+--------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                         ;
++----------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+--------------------------------------------------------------+-------------+--------------+
+; Compilation Hierarchy Node ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; UFM Blocks ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; ADC blocks ; Full Hierarchy Name                                          ; Entity Name ; Library Name ;
++----------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+--------------------------------------------------------------+-------------+--------------+
+; |keyDecode                 ; 15 (0)              ; 7 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 15   ; 0            ; 0          ; |keyDecode                                                   ; keyDecode   ; work         ;
+;    |Key_Control:U1|        ; 4 (4)               ; 3 (3)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |keyDecode|Key_Control:U1                                    ; Key_Control ; work         ;
+;    |keyScan:U2|            ; 11 (0)              ; 4 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |keyDecode|keyScan:U2                                        ; keyScan     ; work         ;
+;       |MUX4_1:U3|          ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |keyDecode|keyScan:U2|MUX4_1:U3                              ; MUX4_1      ; work         ;
+;       |counterUp:U1|       ; 6 (0)               ; 4 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |keyDecode|keyScan:U2|counterUp:U1                           ; counterUp   ; work         ;
+;          |REG:U3|          ; 5 (0)               ; 4 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |keyDecode|keyScan:U2|counterUp:U1|REG:U3                    ; REG         ; work         ;
+;             |FFD:F0|       ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |keyDecode|keyScan:U2|counterUp:U1|REG:U3|FFD:F0             ; FFD         ; work         ;
+;             |FFD:F1|       ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |keyDecode|keyScan:U2|counterUp:U1|REG:U3|FFD:F1             ; FFD         ; work         ;
+;             |FFD:F2|       ; 2 (2)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |keyDecode|keyScan:U2|counterUp:U1|REG:U3|FFD:F2             ; FFD         ; work         ;
+;             |FFD:F3|       ; 1 (1)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |keyDecode|keyScan:U2|counterUp:U1|REG:U3|FFD:F3             ; FFD         ; work         ;
+;          |adder4bits:U1|   ; 1 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |keyDecode|keyScan:U2|counterUp:U1|adder4bits:U1             ; adder4bits  ; work         ;
+;             |FA:U1|        ; 1 (0)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |keyDecode|keyScan:U2|counterUp:U1|adder4bits:U1|FA:U1       ; FA          ; work         ;
+;                |HA:U1|     ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |keyDecode|keyScan:U2|counterUp:U1|adder4bits:U1|FA:U1|HA:U1 ; HA          ; work         ;
+;       |decoder:U2|         ; 3 (3)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |keyDecode|keyScan:U2|decoder:U2                             ; decoder     ; work         ;
++----------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+--------------------------------------------------------------+-------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
+Encoding Type:  One-Hot
++-----------------------------------------------------------------------------------------------------------------------+
+; State Machine - |keyDecode|Key_Control:U1|CurrentState                                                                ;
++-------------------------------+-------------------------------+-----------------------------+-------------------------+
+; Name                          ; CurrentState.STATE_VALIDATION ; CurrentState.STATE_WARNNING ; CurrentState.STATE_SCAN ;
++-------------------------------+-------------------------------+-----------------------------+-------------------------+
+; CurrentState.STATE_SCAN       ; 0                             ; 0                           ; 0                       ;
+; CurrentState.STATE_WARNNING   ; 0                             ; 1                           ; 1                       ;
+; CurrentState.STATE_VALIDATION ; 1                             ; 0                           ; 1                       ;
++-------------------------------+-------------------------------+-----------------------------+-------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 7     ;
+; Number of registers using Synchronous Clear  ; 0     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 3     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 0     ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++---------------------------------------------------+
+; Inverted Register Statistics                      ;
++-----------------------------------------+---------+
+; Inverted Register                       ; Fan out ;
++-----------------------------------------+---------+
+; keyScan:U2|counterUp:U1|REG:U3|FFD:F1|Q ; 6       ;
+; keyScan:U2|counterUp:U1|REG:U3|FFD:F0|Q ; 6       ;
+; keyScan:U2|counterUp:U1|REG:U3|FFD:F2|Q ; 6       ;
+; keyScan:U2|counterUp:U1|REG:U3|FFD:F3|Q ; 5       ;
+; Total number of inverted registers = 4  ;         ;
++-----------------------------------------+---------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "keyScan:U2|decoder:U2"                                                              ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; out3 ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; e    ; Input  ; Info     ; Stuck at VCC                                                                        ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------+
+; Port Connectivity Checks: "keyScan:U2|counterUp:U1|REG:U3|FFD:F0" ;
++------+-------+----------+-----------------------------------------+
+; Port ; Type  ; Severity ; Details                                 ;
++------+-------+----------+-----------------------------------------+
+; set  ; Input ; Info     ; Stuck at GND                            ;
+; en   ; Input ; Info     ; Stuck at VCC                            ;
++------+-------+----------+-----------------------------------------+
+
+
++-------------------------------------------------------------------+
+; Port Connectivity Checks: "keyScan:U2|counterUp:U1|REG:U3|FFD:F1" ;
++------+-------+----------+-----------------------------------------+
+; Port ; Type  ; Severity ; Details                                 ;
++------+-------+----------+-----------------------------------------+
+; set  ; Input ; Info     ; Stuck at GND                            ;
+; en   ; Input ; Info     ; Stuck at VCC                            ;
++------+-------+----------+-----------------------------------------+
+
+
++-------------------------------------------------------------------+
+; Port Connectivity Checks: "keyScan:U2|counterUp:U1|REG:U3|FFD:F2" ;
++------+-------+----------+-----------------------------------------+
+; Port ; Type  ; Severity ; Details                                 ;
++------+-------+----------+-----------------------------------------+
+; set  ; Input ; Info     ; Stuck at GND                            ;
+; en   ; Input ; Info     ; Stuck at VCC                            ;
++------+-------+----------+-----------------------------------------+
+
+
++-------------------------------------------------------------------+
+; Port Connectivity Checks: "keyScan:U2|counterUp:U1|REG:U3|FFD:F3" ;
++------+-------+----------+-----------------------------------------+
+; Port ; Type  ; Severity ; Details                                 ;
++------+-------+----------+-----------------------------------------+
+; set  ; Input ; Info     ; Stuck at GND                            ;
+; en   ; Input ; Info     ; Stuck at VCC                            ;
++------+-------+----------+-----------------------------------------+
+
+
++--------------------------------------------------------------------+
+; Port Connectivity Checks: "keyScan:U2|counterUp:U1|MUX2_1_4bit:U2" ;
++------+-------+----------+------------------------------------------+
+; Port ; Type  ; Severity ; Details                                  ;
++------+-------+----------+------------------------------------------+
+; s    ; Input ; Info     ; Stuck at GND                             ;
++------+-------+----------+------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "keyScan:U2|counterUp:U1|adder4bits:U1"                                                 ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; b[3..1] ; Input  ; Info     ; Stuck at GND                                                                        ;
+; ci      ; Input  ; Info     ; Stuck at GND                                                                        ;
+; co      ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Port Connectivity Checks: "keyScan:U2|counterUp:U1" ;
++--------+-------+----------+-------------------------+
+; Port   ; Type  ; Severity ; Details                 ;
++--------+-------+----------+-------------------------+
+; datain ; Input ; Info     ; Stuck at GND            ;
+; reset  ; Input ; Info     ; Stuck at GND            ;
++--------+-------+----------+-------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 15                          ;
+; cycloneiii_ff         ; 7                           ;
+;     CLR               ; 3                           ;
+;     plain             ; 4                           ;
+; cycloneiii_lcell_comb ; 21                          ;
+;     normal            ; 21                          ;
+;         1 data inputs ; 6                           ;
+;         2 data inputs ; 4                           ;
+;         3 data inputs ; 3                           ;
+;         4 data inputs ; 8                           ;
+;                       ;                             ;
+; Max LUT depth         ; 4.00                        ;
+; Average LUT depth     ; 2.51                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:00     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 19.1.0 Build 670 09/22/2019 SJ Lite Edition
+    Info: Processing started: Wed May 29 17:35:03 2024
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off SpaceInvaders -c SpaceInvaders
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 16 of the 16 processors detected
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/slcdc_tb.vhd
+    Info (12022): Found design unit 1: SLCDC_TB-SLCDC File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/SLCDC_TB.vhd Line: 7
+    Info (12023): Found entity 1: SLCDC_TB File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/SLCDC_TB.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/scoredisplay.vhd
+    Info (12022): Found design unit 1: scoreDisplay-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/scoreDisplay.vhd Line: 36
+    Info (12023): Found entity 1: scoreDisplay File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/scoreDisplay.vhd Line: 20
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/spaceinvaders2.vhd
+    Info (12022): Found design unit 1: spaceInvaders2-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/spaceInvaders2.vhd Line: 27
+    Info (12023): Found entity 1: spaceInvaders2 File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/spaceInvaders2.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/usbport.vhd
+    Info (12022): Found design unit 1: UsbPort-bdf_type File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/UsbPort.vhd Line: 33
+    Info (12023): Found entity 1: UsbPort File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/UsbPort.vhd Line: 25
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/ssc.vhd
+    Info (12022): Found design unit 1: SSC-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/SSC.vhd Line: 18
+    Info (12023): Found entity 1: SSC File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/SSC.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/slcdc.vhd
+    Info (12022): Found design unit 1: SLCDC-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/SLCDC.vhd Line: 18
+    Info (12023): Found entity 1: SLCDC File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/SLCDC.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/shift_reg_ssc.vhd
+    Info (12022): Found design unit 1: SHIFT_REG_SSC-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/SHIFT_REG_SSC.vhd Line: 17
+    Info (12023): Found entity 1: SHIFT_REG_SSC File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/SHIFT_REG_SSC.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/shift_reg.vhd
+    Info (12022): Found design unit 1: SHIFT_REG-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/SHIFT_REG.vhd Line: 17
+    Info (12023): Found entity 1: SHIFT_REG File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/SHIFT_REG.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/serial_receiverssc.vhd
+    Info (12022): Found design unit 1: Serial_ReceiverSSC-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/Serial_ReceiverSSC.vhd Line: 19
+    Info (12023): Found entity 1: Serial_ReceiverSSC File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/Serial_ReceiverSSC.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/serial_receiver.vhd
+    Info (12022): Found design unit 1: Serial_Receiver-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/Serial_Receiver.vhd Line: 19
+    Info (12023): Found entity 1: Serial_Receiver File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/Serial_Receiver.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/serial_control.vhd
+    Info (12022): Found design unit 1: Serial_Control-behavioral File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/Serial_Control.vhd Line: 23
+    Info (12023): Found entity 1: Serial_Control File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/Serial_Control.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/score_dispatcher.vhd
+    Info (12022): Found design unit 1: Score_dispatcher-behavioral File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/Score_dispatcher.vhd Line: 18
+    Info (12023): Found entity 1: Score_dispatcher File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/Score_dispatcher.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/ringbuffer.vhd
+    Info (12022): Found design unit 1: ringBuffer-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/ringBuffer.vhd Line: 23
+    Info (12023): Found entity 1: ringBuffer File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/ringBuffer.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/ring_buffer_control.vhd
+    Info (12022): Found design unit 1: Ring_Buffer_Control-behavioral File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/Ring_Buffer_Control.vhd Line: 25
+    Info (12023): Found entity 1: Ring_Buffer_Control File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/Ring_Buffer_Control.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/reg_4bit.vhd
+    Info (12022): Found design unit 1: reg_4bit-reg_4bit_arch File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/reg_4bit.vhd Line: 30
+    Info (12023): Found entity 1: reg_4bit File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/reg_4bit.vhd Line: 20
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/reg.vhd
+    Info (12022): Found design unit 1: REG-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/REG.vhd Line: 15
+    Info (12023): Found entity 1: REG File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/REG.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/ram.vhd
+    Info (12022): Found design unit 1: RAM-behavioral File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/RAM.vhd Line: 34
+    Info (12023): Found entity 1: RAM File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/RAM.vhd Line: 21
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/parity_check.vhd
+    Info (12022): Found design unit 1: Parity_Check-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/Parity_Check.vhd Line: 15
+    Info (12023): Found entity 1: Parity_Check File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/Parity_Check.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/outputregister.vhd
+    Info (12022): Found design unit 1: outputRegister-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/outputRegister.vhd Line: 16
+    Info (12023): Found entity 1: outputRegister File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/outputRegister.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/outputbuffer.vhd
+    Info (12022): Found design unit 1: outputBuffer-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/outputBuffer.vhd Line: 19
+    Info (12023): Found entity 1: outputBuffer File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/outputBuffer.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/mux4_1.vhd
+    Info (12022): Found design unit 1: MUX4_1-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/MUX4_1.vhd Line: 17
+    Info (12023): Found entity 1: MUX4_1 File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/MUX4_1.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/mux2_1_4bit.vhd
+    Info (12022): Found design unit 1: MUX2_1_4bit-structure File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/MUX2_1_4bit.vhd Line: 15
+    Info (12023): Found entity 1: MUX2_1_4bit File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/MUX2_1_4bit.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/mux2_1_3bit.vhd
+    Info (12022): Found design unit 1: MUX2_1_3bit-structure File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/MUX2_1_3bit.vhd Line: 15
+    Info (12023): Found entity 1: MUX2_1_3bit File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/MUX2_1_3bit.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/mac.vhd
+    Info (12022): Found design unit 1: MAC-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/MAC.vhd Line: 19
+    Info (12023): Found entity 1: MAC File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/MAC.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/lcd_dispatcher.vhd
+    Info (12022): Found design unit 1: LCD_dispatcher-behavioral File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/LCD_dispatcher.vhd Line: 20
+    Info (12023): Found entity 1: LCD_dispatcher File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/LCD_dispatcher.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/keyscan.vhd
+    Info (12022): Found design unit 1: keyScan-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/keyScan.vhd Line: 19
+    Info (12023): Found entity 1: keyScan File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/keyScan.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/keydecode.vhd
+    Info (12022): Found design unit 1: keyDecode-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/KeyDecode.vhd Line: 18
+    Info (12023): Found entity 1: keyDecode File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/KeyDecode.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/keyboardreader.vhd
+    Info (12022): Found design unit 1: keyBoardReader-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/keyBoardReader.vhd Line: 21
+    Info (12023): Found entity 1: keyBoardReader File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/keyBoardReader.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/key_control.vhd
+    Info (12022): Found design unit 1: Key_Control-behavioral File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/Key_Control.vhd Line: 19
+    Info (12023): Found entity 1: Key_Control File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/Key_Control.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/ha.vhd
+    Info (12022): Found design unit 1: HA-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/HA.vhd Line: 15
+    Info (12023): Found entity 1: HA File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/HA.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/ffd.vhd
+    Info (12022): Found design unit 1: FFD-logicFunction File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/FFD.vhd Line: 14
+    Info (12023): Found entity 1: FFD File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/FFD.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/fa.vhd
+    Info (12022): Found design unit 1: FA-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/FA.vhd Line: 16
+    Info (12023): Found entity 1: FA File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/FA.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/equal.vhd
+    Info (12022): Found design unit 1: EQUAL-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/EQUAL.vhd Line: 13
+    Info (12023): Found entity 1: EQUAL File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/EQUAL.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/decoder.vhd
+    Info (12022): Found design unit 1: decoder-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/decoder.vhd Line: 17
+    Info (12023): Found entity 1: decoder File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/decoder.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/dec2hex.vhd
+    Info (12022): Found design unit 1: dec2hex-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/dec2hex.vhd Line: 27
+    Info (12023): Found entity 1: dec2hex File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/dec2hex.vhd Line: 20
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/dec_3_8.vhd
+    Info (12022): Found design unit 1: dec_3_8-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/dec_3_8.vhd Line: 27
+    Info (12023): Found entity 1: dec_3_8 File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/dec_3_8.vhd Line: 20
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/counterup.vhd
+    Info (12022): Found design unit 1: counterUp-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/counterUp.vhd Line: 16
+    Info (12023): Found entity 1: counterUp File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/counterUp.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/counter_mac.vhd
+    Info (12022): Found design unit 1: COUNTER_MAC-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/COUNTER_MAC.vhd Line: 16
+    Info (12023): Found entity 1: COUNTER_MAC File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/COUNTER_MAC.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/counter.vhd
+    Info (12022): Found design unit 1: COUNTER-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/COUNTER.vhd Line: 18
+    Info (12023): Found entity 1: COUNTER File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/COUNTER.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/buffercontrol.vhd
+    Info (12022): Found design unit 1: BufferControl-behavioral File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/BufferControl.vhd Line: 18
+    Info (12023): Found entity 1: BufferControl File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/BufferControl.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/adder4bits.vhd
+    Info (12022): Found design unit 1: adder4bits-structural File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/adder4bits.vhd Line: 16
+    Info (12023): Found entity 1: adder4bits File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/adder4bits.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file vhdl/ssc_tb.vhd
+    Info (12022): Found design unit 1: SSC_TB-SSC File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/SSC_TB.vhd Line: 7
+    Info (12023): Found entity 1: SSC_TB File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/SSC_TB.vhd Line: 4
+Info (12127): Elaborating entity "KeyDecode" for the top level hierarchy
+Info (12128): Elaborating entity "Key_Control" for hierarchy "Key_Control:U1" File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/KeyDecode.vhd Line: 53
+Info (12128): Elaborating entity "keyScan" for hierarchy "keyScan:U2" File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/KeyDecode.vhd Line: 54
+Info (12128): Elaborating entity "counterUp" for hierarchy "keyScan:U2|counterUp:U1" File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/keyScan.vhd Line: 67
+Info (12128): Elaborating entity "adder4bits" for hierarchy "keyScan:U2|counterUp:U1|adder4bits:U1" File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/counterUp.vhd Line: 57
+Info (12128): Elaborating entity "FA" for hierarchy "keyScan:U2|counterUp:U1|adder4bits:U1|FA:U1" File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/adder4bits.vhd Line: 33
+Info (12128): Elaborating entity "HA" for hierarchy "keyScan:U2|counterUp:U1|adder4bits:U1|FA:U1|HA:U1" File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/FA.vhd Line: 35
+Info (12128): Elaborating entity "MUX2_1_4bit" for hierarchy "keyScan:U2|counterUp:U1|MUX2_1_4bit:U2" File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/counterUp.vhd Line: 58
+Info (12128): Elaborating entity "REG" for hierarchy "keyScan:U2|counterUp:U1|REG:U3" File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/counterUp.vhd Line: 59
+Info (12128): Elaborating entity "FFD" for hierarchy "keyScan:U2|counterUp:U1|REG:U3|FFD:F3" File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/REG.vhd Line: 31
+Info (12128): Elaborating entity "decoder" for hierarchy "keyScan:U2|decoder:U2" File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/keyScan.vhd Line: 68
+Info (12128): Elaborating entity "MUX4_1" for hierarchy "keyScan:U2|MUX4_1:U3" File: D:/ISEL/1Ano-2Semestre/lic/trabalho/hardware/VHDL/keyScan.vhd Line: 69
+Info (286030): Timing-Driven Synthesis is running
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 31 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 7 input pins
+    Info (21059): Implemented 8 output pins
+    Info (21061): Implemented 16 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 1 warning
+    Info: Peak virtual memory: 4860 megabytes
+    Info: Processing ended: Wed May 29 17:35:18 2024
+    Info: Elapsed time: 00:00:15
+    Info: Total CPU time (on all processors): 00:00:21
+
+

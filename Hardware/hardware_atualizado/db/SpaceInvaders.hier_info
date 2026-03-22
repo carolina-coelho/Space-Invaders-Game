@@ -1,0 +1,4473 @@
+|spaceInvaders2
+LIN[0] => keyBoardReader:U1.LIN[0]
+LIN[1] => keyBoardReader:U1.LIN[1]
+LIN[2] => keyBoardReader:U1.LIN[2]
+LIN[3] => keyBoardReader:U1.LIN[3]
+clk => keyBoardReader:U1.clk
+clk => SLCDC:U3.clk
+clk => SSC:U4.clk
+reset => keyBoardReader:U1.reset
+reset => SLCDC:U3.reset
+reset => SSC:U4.reset
+set => ~NO_FANOUT~
+coin => UsbPort:U2.inputPort[6]
+manutencao => UsbPort:U2.inputPort[7]
+accept <= UsbPort:U2.outputPort[6]
+COL[0] <= keyBoardReader:U1.COL[0]
+COL[1] <= keyBoardReader:U1.COL[1]
+COL[2] <= keyBoardReader:U1.COL[2]
+E <= SLCDC:U3.WrL
+RS <= SLCDC:U3.Dout[0]
+D[0] <= SLCDC:U3.Dout[1]
+D[1] <= SLCDC:U3.Dout[2]
+D[2] <= SLCDC:U3.Dout[3]
+D[3] <= SLCDC:U3.Dout[4]
+D[4] <= SLCDC:U3.Dout[5]
+D[5] <= SLCDC:U3.Dout[6]
+D[6] <= SLCDC:U3.Dout[7]
+D[7] <= SLCDC:U3.Dout[8]
+HEX0[0] <= scoreDisplay:U5.HEX0[0]
+HEX0[1] <= scoreDisplay:U5.HEX0[1]
+HEX0[2] <= scoreDisplay:U5.HEX0[2]
+HEX0[3] <= scoreDisplay:U5.HEX0[3]
+HEX0[4] <= scoreDisplay:U5.HEX0[4]
+HEX0[5] <= scoreDisplay:U5.HEX0[5]
+HEX0[6] <= scoreDisplay:U5.HEX0[6]
+HEX0[7] <= scoreDisplay:U5.HEX0[7]
+HEX1[0] <= scoreDisplay:U5.HEX1[0]
+HEX1[1] <= scoreDisplay:U5.HEX1[1]
+HEX1[2] <= scoreDisplay:U5.HEX1[2]
+HEX1[3] <= scoreDisplay:U5.HEX1[3]
+HEX1[4] <= scoreDisplay:U5.HEX1[4]
+HEX1[5] <= scoreDisplay:U5.HEX1[5]
+HEX1[6] <= scoreDisplay:U5.HEX1[6]
+HEX1[7] <= scoreDisplay:U5.HEX1[7]
+HEX2[0] <= scoreDisplay:U5.HEX2[0]
+HEX2[1] <= scoreDisplay:U5.HEX2[1]
+HEX2[2] <= scoreDisplay:U5.HEX2[2]
+HEX2[3] <= scoreDisplay:U5.HEX2[3]
+HEX2[4] <= scoreDisplay:U5.HEX2[4]
+HEX2[5] <= scoreDisplay:U5.HEX2[5]
+HEX2[6] <= scoreDisplay:U5.HEX2[6]
+HEX2[7] <= scoreDisplay:U5.HEX2[7]
+HEX3[0] <= scoreDisplay:U5.HEX3[0]
+HEX3[1] <= scoreDisplay:U5.HEX3[1]
+HEX3[2] <= scoreDisplay:U5.HEX3[2]
+HEX3[3] <= scoreDisplay:U5.HEX3[3]
+HEX3[4] <= scoreDisplay:U5.HEX3[4]
+HEX3[5] <= scoreDisplay:U5.HEX3[5]
+HEX3[6] <= scoreDisplay:U5.HEX3[6]
+HEX3[7] <= scoreDisplay:U5.HEX3[7]
+HEX4[0] <= scoreDisplay:U5.HEX4[0]
+HEX4[1] <= scoreDisplay:U5.HEX4[1]
+HEX4[2] <= scoreDisplay:U5.HEX4[2]
+HEX4[3] <= scoreDisplay:U5.HEX4[3]
+HEX4[4] <= scoreDisplay:U5.HEX4[4]
+HEX4[5] <= scoreDisplay:U5.HEX4[5]
+HEX4[6] <= scoreDisplay:U5.HEX4[6]
+HEX4[7] <= scoreDisplay:U5.HEX4[7]
+HEX5[0] <= scoreDisplay:U5.HEX5[0]
+HEX5[1] <= scoreDisplay:U5.HEX5[1]
+HEX5[2] <= scoreDisplay:U5.HEX5[2]
+HEX5[3] <= scoreDisplay:U5.HEX5[3]
+HEX5[4] <= scoreDisplay:U5.HEX5[4]
+HEX5[5] <= scoreDisplay:U5.HEX5[5]
+HEX5[6] <= scoreDisplay:U5.HEX5[6]
+HEX5[7] <= scoreDisplay:U5.HEX5[7]
+
+
+|spaceInvaders2|keyBoardReader:U1
+LIN[0] => keyDecode:U1.inBoard[0]
+LIN[1] => keyDecode:U1.inBoard[1]
+LIN[2] => keyDecode:U1.inBoard[2]
+LIN[3] => keyDecode:U1.inBoard[3]
+kack => outputBuffer:U3.ACK
+clk => keyDecode:U1.clk
+clk => ringBuffer:U2.clk
+clk => outputBuffer:U3.clk
+reset => keyDecode:U1.reset
+reset => ringBuffer:U2.reset
+reset => outputBuffer:U3.reset
+COL[0] <= keyDecode:U1.outBoard[0]
+COL[1] <= keyDecode:U1.outBoard[1]
+COL[2] <= keyDecode:U1.outBoard[2]
+DVal <= outputBuffer:U3.Dval
+D[0] <= outputBuffer:U3.Q[0]
+D[1] <= outputBuffer:U3.Q[1]
+D[2] <= outputBuffer:U3.Q[2]
+D[3] <= outputBuffer:U3.Q[3]
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1
+kack => Key_Control:U1.Kack
+inBoard[0] => keyScan:U2.inMux[0]
+inBoard[1] => keyScan:U2.inMux[1]
+inBoard[2] => keyScan:U2.inMux[2]
+inBoard[3] => keyScan:U2.inMux[3]
+clk => CLKDIV:U4.clk_in
+reset => Key_Control:U1.reset
+reset => keyScan:U2.reset
+kVal <= Key_Control:U1.Kval
+k[0] <= keyScan:U2.k[0]
+k[1] <= keyScan:U2.k[1]
+k[2] <= keyScan:U2.k[2]
+k[3] <= keyScan:U2.k[3]
+outBoard[0] <= keyScan:U2.outDec[0]
+outBoard[1] <= keyScan:U2.outDec[1]
+outBoard[2] <= keyScan:U2.outDec[2]
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|Key_Control:U1
+Kack => Selector2.IN2
+Kack => GenerateNextState.IN0
+Kack => Selector1.IN1
+Kpress => Selector1.IN2
+Kpress => Kscan.IN0
+Kpress => Selector0.IN2
+Kpress => GenerateNextState.IN1
+clk => CurrentState~1.DATAIN
+reset => CurrentState~3.DATAIN
+Kval <= Kval.DB_MAX_OUTPUT_PORT_TYPE
+Kscan <= Kscan.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2
+kScan => counterUp:U1.CE
+inMux[0] => MUX4_1:U3.A
+inMux[1] => MUX4_1:U3.B
+inMux[2] => MUX4_1:U3.C
+inMux[3] => MUX4_1:U3.D
+clk => counterUp:U1.CLK
+reset => counterUp:U1.reset
+outDec[0] <= decoder:U2.out0
+outDec[1] <= decoder:U2.out1
+outDec[2] <= decoder:U2.out2
+kPress <= MUX4_1:U3.Y
+k[0] <= counterUp:U1.Q[0]
+k[1] <= counterUp:U1.Q[1]
+k[2] <= counterUp:U1.Q[2]
+k[3] <= counterUp:U1.Q[3]
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|counterUp:U1
+CE => adder4bits:U1.B[0]
+CLK => REG:U3.CLK
+DataIn[0] => MUX2_1_4bit:U2.B[0]
+DataIn[1] => MUX2_1_4bit:U2.B[1]
+DataIn[2] => MUX2_1_4bit:U2.B[2]
+DataIn[3] => MUX2_1_4bit:U2.B[3]
+reset => REG:U3.reset
+Q[0] <= REG:U3.Q[0]
+Q[1] <= REG:U3.Q[1]
+Q[2] <= REG:U3.Q[2]
+Q[3] <= REG:U3.Q[3]
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|counterUp:U1|adder4bits:U1
+A[0] => FA:U1.A
+A[1] => FA:U2.A
+A[2] => FA:U3.A
+A[3] => FA:U4.A
+B[0] => FA:U1.B
+B[1] => FA:U2.B
+B[2] => FA:U3.B
+B[3] => FA:U4.B
+Ci => FA:U1.Ci
+S[0] <= FA:U1.S
+S[1] <= FA:U2.S
+S[2] <= FA:U3.S
+S[3] <= FA:U4.S
+Co <= FA:U4.Co
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|counterUp:U1|adder4bits:U1|FA:U1
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|counterUp:U1|adder4bits:U1|FA:U1|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|counterUp:U1|adder4bits:U1|FA:U1|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|counterUp:U1|adder4bits:U1|FA:U2
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|counterUp:U1|adder4bits:U1|FA:U2|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|counterUp:U1|adder4bits:U1|FA:U2|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|counterUp:U1|adder4bits:U1|FA:U3
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|counterUp:U1|adder4bits:U1|FA:U3|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|counterUp:U1|adder4bits:U1|FA:U3|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|counterUp:U1|adder4bits:U1|FA:U4
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|counterUp:U1|adder4bits:U1|FA:U4|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|counterUp:U1|adder4bits:U1|FA:U4|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|counterUp:U1|MUX2_1_4bit:U2
+A[0] => Y.IN0
+A[1] => Y.IN0
+A[2] => Y.IN0
+A[3] => Y.IN0
+B[0] => Y.IN0
+B[1] => Y.IN0
+B[2] => Y.IN0
+B[3] => Y.IN0
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+Y[0] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+Y[1] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+Y[2] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+Y[3] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|counterUp:U1|REG:U3
+Y[0] => FFD:F0.D
+Y[1] => FFD:F1.D
+Y[2] => FFD:F2.D
+Y[3] => FFD:F3.D
+reset => FFD:F3.RESET
+reset => FFD:F2.RESET
+reset => FFD:F1.RESET
+reset => FFD:F0.RESET
+CLK => FFD:F3.CLK
+CLK => FFD:F2.CLK
+CLK => FFD:F1.CLK
+CLK => FFD:F0.CLK
+Q[0] <= FFD:F0.Q
+Q[1] <= FFD:F1.Q
+Q[2] <= FFD:F2.Q
+Q[3] <= FFD:F3.Q
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|counterUp:U1|REG:U3|FFD:F3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|counterUp:U1|REG:U3|FFD:F2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|counterUp:U1|REG:U3|FFD:F1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|counterUp:U1|REG:U3|FFD:F0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|decoder:U2
+S0 => out1.IN0
+S0 => out3.IN0
+S0 => out0.IN0
+S0 => out2.IN0
+S1 => out2.IN1
+S1 => out3.IN1
+S1 => out0.IN1
+S1 => out1.IN1
+out0 <= out0.DB_MAX_OUTPUT_PORT_TYPE
+out1 <= out1.DB_MAX_OUTPUT_PORT_TYPE
+out2 <= out2.DB_MAX_OUTPUT_PORT_TYPE
+out3 <= out3.DB_MAX_OUTPUT_PORT_TYPE
+E => out0.IN1
+E => out1.IN1
+E => out2.IN1
+E => out3.IN1
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|keyScan:U2|MUX4_1:U3
+A => Y.IN0
+B => Y.IN0
+C => Y.IN0
+D => Y.IN0
+S1 => Y.IN1
+S1 => Y.IN1
+S1 => Y.IN1
+S1 => Y.IN1
+S0 => Y.IN1
+S0 => Y.IN1
+S0 => Y.IN1
+S0 => Y.IN1
+Y <= Y.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|keyDecode:U1|CLKDIV:U4
+clk_in => tmp.CLK
+clk_in => count[0].CLK
+clk_in => count[1].CLK
+clk_in => count[2].CLK
+clk_in => count[3].CLK
+clk_in => count[4].CLK
+clk_in => count[5].CLK
+clk_in => count[6].CLK
+clk_in => count[7].CLK
+clk_in => count[8].CLK
+clk_in => count[9].CLK
+clk_in => count[10].CLK
+clk_in => count[11].CLK
+clk_in => count[12].CLK
+clk_in => count[13].CLK
+clk_in => count[14].CLK
+clk_in => count[15].CLK
+clk_in => count[16].CLK
+clk_in => count[17].CLK
+clk_in => count[18].CLK
+clk_in => count[19].CLK
+clk_in => count[20].CLK
+clk_in => count[21].CLK
+clk_in => count[22].CLK
+clk_in => count[23].CLK
+clk_in => count[24].CLK
+clk_in => count[25].CLK
+clk_in => count[26].CLK
+clk_in => count[27].CLK
+clk_in => count[28].CLK
+clk_in => count[29].CLK
+clk_in => count[30].CLK
+clk_in => count[31].CLK
+clk_out <= tmp.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2
+D[0] => RAM:U3.din[0]
+D[1] => RAM:U3.din[1]
+D[2] => RAM:U3.din[2]
+D[3] => RAM:U3.din[3]
+DAV => Ring_Buffer_Control:U1.DAV
+CTS => Ring_Buffer_Control:U1.CTS
+clk => Ring_Buffer_Control:U1.clk
+clk => MAC:U2.clk
+reset => Ring_Buffer_Control:U1.reset
+reset => MAC:U2.reset
+Q[0] <= RAM:U3.dout[0]
+Q[1] <= RAM:U3.dout[1]
+Q[2] <= RAM:U3.dout[2]
+Q[3] <= RAM:U3.dout[3]
+Wreg <= Ring_Buffer_Control:U1.Wreg
+DAC <= Ring_Buffer_Control:U1.DAC
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|Ring_Buffer_Control:U1
+DAV => GenerateNextState.IN0
+DAV => GenerateNextState.IN0
+DAV => Selector3.IN4
+DAV => GenerateNextState.IN0
+DAV => Selector0.IN2
+CTS => GenerateNextState.IN1
+CTS => GenerateNextState.IN1
+CTS => Selector4.IN3
+CTS => GenerateNextState.IN1
+CTS => Selector5.IN1
+full => GenerateNextState.IN1
+full => GenerateNextState.IN1
+empty => GenerateNextState.IN1
+empty => GenerateNextState.IN1
+empty => GenerateNextState.IN1
+reset => CurrentState~3.DATAIN
+clk => CurrentState~1.DATAIN
+Wr <= Wr.DB_MAX_OUTPUT_PORT_TYPE
+selPG <= selPG.DB_MAX_OUTPUT_PORT_TYPE
+Wreg <= Wreg.DB_MAX_OUTPUT_PORT_TYPE
+DAC <= DAC.DB_MAX_OUTPUT_PORT_TYPE
+incPut <= incPut.DB_MAX_OUTPUT_PORT_TYPE
+incGet <= incGet.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2
+putget => MUX2_1_3bit:MUX_0.S
+incPut => counterUp:COUNTER_0.CE
+incPut => OR_LABb:OR_COUNTER.B
+incGet => counterUp:COUNTER_1.CE
+incGet => OR_LABb:OR_COUNTER.A
+incGet => COUNTER_MAC:COUNTER_2.DnU
+reset => counterUp:COUNTER_0.reset
+reset => counterUp:COUNTER_1.reset
+reset => COUNTER_MAC:COUNTER_2.reset
+clk => counterUp:COUNTER_0.CLK
+clk => counterUp:COUNTER_1.CLK
+clk => COUNTER_MAC:COUNTER_2.CLK
+full <= EQUAL:EQUAL_1.TC
+empty <= EQUAL:EQUAL_0.TC
+A[0] <= MUX2_1_3bit:MUX_0.Y[0]
+A[1] <= MUX2_1_3bit:MUX_0.Y[1]
+A[2] <= MUX2_1_3bit:MUX_0.Y[2]
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_0
+CE => adder4bits:U1.B[0]
+CLK => REG:U3.CLK
+DataIn[0] => MUX2_1_4bit:U2.B[0]
+DataIn[1] => MUX2_1_4bit:U2.B[1]
+DataIn[2] => MUX2_1_4bit:U2.B[2]
+DataIn[3] => MUX2_1_4bit:U2.B[3]
+reset => REG:U3.reset
+Q[0] <= REG:U3.Q[0]
+Q[1] <= REG:U3.Q[1]
+Q[2] <= REG:U3.Q[2]
+Q[3] <= REG:U3.Q[3]
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_0|adder4bits:U1
+A[0] => FA:U1.A
+A[1] => FA:U2.A
+A[2] => FA:U3.A
+A[3] => FA:U4.A
+B[0] => FA:U1.B
+B[1] => FA:U2.B
+B[2] => FA:U3.B
+B[3] => FA:U4.B
+Ci => FA:U1.Ci
+S[0] <= FA:U1.S
+S[1] <= FA:U2.S
+S[2] <= FA:U3.S
+S[3] <= FA:U4.S
+Co <= FA:U4.Co
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_0|adder4bits:U1|FA:U1
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_0|adder4bits:U1|FA:U1|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_0|adder4bits:U1|FA:U1|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_0|adder4bits:U1|FA:U2
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_0|adder4bits:U1|FA:U2|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_0|adder4bits:U1|FA:U2|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_0|adder4bits:U1|FA:U3
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_0|adder4bits:U1|FA:U3|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_0|adder4bits:U1|FA:U3|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_0|adder4bits:U1|FA:U4
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_0|adder4bits:U1|FA:U4|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_0|adder4bits:U1|FA:U4|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_0|MUX2_1_4bit:U2
+A[0] => Y.IN0
+A[1] => Y.IN0
+A[2] => Y.IN0
+A[3] => Y.IN0
+B[0] => Y.IN0
+B[1] => Y.IN0
+B[2] => Y.IN0
+B[3] => Y.IN0
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+Y[0] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+Y[1] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+Y[2] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+Y[3] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_0|REG:U3
+Y[0] => FFD:F0.D
+Y[1] => FFD:F1.D
+Y[2] => FFD:F2.D
+Y[3] => FFD:F3.D
+reset => FFD:F3.RESET
+reset => FFD:F2.RESET
+reset => FFD:F1.RESET
+reset => FFD:F0.RESET
+CLK => FFD:F3.CLK
+CLK => FFD:F2.CLK
+CLK => FFD:F1.CLK
+CLK => FFD:F0.CLK
+Q[0] <= FFD:F0.Q
+Q[1] <= FFD:F1.Q
+Q[2] <= FFD:F2.Q
+Q[3] <= FFD:F3.Q
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_0|REG:U3|FFD:F3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_0|REG:U3|FFD:F2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_0|REG:U3|FFD:F1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_0|REG:U3|FFD:F0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_1
+CE => adder4bits:U1.B[0]
+CLK => REG:U3.CLK
+DataIn[0] => MUX2_1_4bit:U2.B[0]
+DataIn[1] => MUX2_1_4bit:U2.B[1]
+DataIn[2] => MUX2_1_4bit:U2.B[2]
+DataIn[3] => MUX2_1_4bit:U2.B[3]
+reset => REG:U3.reset
+Q[0] <= REG:U3.Q[0]
+Q[1] <= REG:U3.Q[1]
+Q[2] <= REG:U3.Q[2]
+Q[3] <= REG:U3.Q[3]
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_1|adder4bits:U1
+A[0] => FA:U1.A
+A[1] => FA:U2.A
+A[2] => FA:U3.A
+A[3] => FA:U4.A
+B[0] => FA:U1.B
+B[1] => FA:U2.B
+B[2] => FA:U3.B
+B[3] => FA:U4.B
+Ci => FA:U1.Ci
+S[0] <= FA:U1.S
+S[1] <= FA:U2.S
+S[2] <= FA:U3.S
+S[3] <= FA:U4.S
+Co <= FA:U4.Co
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_1|adder4bits:U1|FA:U1
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_1|adder4bits:U1|FA:U1|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_1|adder4bits:U1|FA:U1|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_1|adder4bits:U1|FA:U2
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_1|adder4bits:U1|FA:U2|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_1|adder4bits:U1|FA:U2|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_1|adder4bits:U1|FA:U3
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_1|adder4bits:U1|FA:U3|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_1|adder4bits:U1|FA:U3|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_1|adder4bits:U1|FA:U4
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_1|adder4bits:U1|FA:U4|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_1|adder4bits:U1|FA:U4|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_1|MUX2_1_4bit:U2
+A[0] => Y.IN0
+A[1] => Y.IN0
+A[2] => Y.IN0
+A[3] => Y.IN0
+B[0] => Y.IN0
+B[1] => Y.IN0
+B[2] => Y.IN0
+B[3] => Y.IN0
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+Y[0] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+Y[1] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+Y[2] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+Y[3] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_1|REG:U3
+Y[0] => FFD:F0.D
+Y[1] => FFD:F1.D
+Y[2] => FFD:F2.D
+Y[3] => FFD:F3.D
+reset => FFD:F3.RESET
+reset => FFD:F2.RESET
+reset => FFD:F1.RESET
+reset => FFD:F0.RESET
+CLK => FFD:F3.CLK
+CLK => FFD:F2.CLK
+CLK => FFD:F1.CLK
+CLK => FFD:F0.CLK
+Q[0] <= FFD:F0.Q
+Q[1] <= FFD:F1.Q
+Q[2] <= FFD:F2.Q
+Q[3] <= FFD:F3.Q
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_1|REG:U3|FFD:F3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_1|REG:U3|FFD:F2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_1|REG:U3|FFD:F1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|counterUp:COUNTER_1|REG:U3|FFD:F0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|OR_LABb:OR_COUNTER
+A => R1.IN0
+B => R1.IN1
+R1 <= R1.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|COUNTER_MAC:COUNTER_2
+DnU => ADDERSubtractor:U1.OPau
+CE => ADDERSubtractor:U1.A[0]
+CLK => REG:U2.CLK
+reset => REG:U2.reset
+Q[0] <= REG:U2.Q[0]
+Q[1] <= REG:U2.Q[1]
+Q[2] <= REG:U2.Q[2]
+Q[3] <= REG:U2.Q[3]
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|COUNTER_MAC:COUNTER_2|ADDERSubtractor:U1
+A[0] => AXOR[0].IN0
+A[1] => AXOR[1].IN0
+A[2] => AXOR[2].IN0
+A[3] => AXOR[3].IN0
+B[0] => adder4bits:U1.B[0]
+B[1] => adder4bits:U1.B[1]
+B[2] => adder4bits:U1.B[2]
+B[3] => adder4bits:U1.B[3]
+CBi => CBXOR.IN0
+OPau => AXOR[0].IN1
+OPau => AXOR[1].IN1
+OPau => AXOR[2].IN1
+OPau => AXOR[3].IN1
+OPau => CBXOR.IN1
+OPau => Co.IN1
+R[0] <= adder4bits:U1.S[0]
+R[1] <= adder4bits:U1.S[1]
+R[2] <= adder4bits:U1.S[2]
+R[3] <= adder4bits:U1.S[3]
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+B3 <= AXOR[3].DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|COUNTER_MAC:COUNTER_2|ADDERSubtractor:U1|adder4bits:U1
+A[0] => FA:U1.A
+A[1] => FA:U2.A
+A[2] => FA:U3.A
+A[3] => FA:U4.A
+B[0] => FA:U1.B
+B[1] => FA:U2.B
+B[2] => FA:U3.B
+B[3] => FA:U4.B
+Ci => FA:U1.Ci
+S[0] <= FA:U1.S
+S[1] <= FA:U2.S
+S[2] <= FA:U3.S
+S[3] <= FA:U4.S
+Co <= FA:U4.Co
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|COUNTER_MAC:COUNTER_2|ADDERSubtractor:U1|adder4bits:U1|FA:U1
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|COUNTER_MAC:COUNTER_2|ADDERSubtractor:U1|adder4bits:U1|FA:U1|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|COUNTER_MAC:COUNTER_2|ADDERSubtractor:U1|adder4bits:U1|FA:U1|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|COUNTER_MAC:COUNTER_2|ADDERSubtractor:U1|adder4bits:U1|FA:U2
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|COUNTER_MAC:COUNTER_2|ADDERSubtractor:U1|adder4bits:U1|FA:U2|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|COUNTER_MAC:COUNTER_2|ADDERSubtractor:U1|adder4bits:U1|FA:U2|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|COUNTER_MAC:COUNTER_2|ADDERSubtractor:U1|adder4bits:U1|FA:U3
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|COUNTER_MAC:COUNTER_2|ADDERSubtractor:U1|adder4bits:U1|FA:U3|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|COUNTER_MAC:COUNTER_2|ADDERSubtractor:U1|adder4bits:U1|FA:U3|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|COUNTER_MAC:COUNTER_2|ADDERSubtractor:U1|adder4bits:U1|FA:U4
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|COUNTER_MAC:COUNTER_2|ADDERSubtractor:U1|adder4bits:U1|FA:U4|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|COUNTER_MAC:COUNTER_2|ADDERSubtractor:U1|adder4bits:U1|FA:U4|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|COUNTER_MAC:COUNTER_2|REG:U2
+Y[0] => FFD:F0.D
+Y[1] => FFD:F1.D
+Y[2] => FFD:F2.D
+Y[3] => FFD:F3.D
+reset => FFD:F3.RESET
+reset => FFD:F2.RESET
+reset => FFD:F1.RESET
+reset => FFD:F0.RESET
+CLK => FFD:F3.CLK
+CLK => FFD:F2.CLK
+CLK => FFD:F1.CLK
+CLK => FFD:F0.CLK
+Q[0] <= FFD:F0.Q
+Q[1] <= FFD:F1.Q
+Q[2] <= FFD:F2.Q
+Q[3] <= FFD:F3.Q
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|COUNTER_MAC:COUNTER_2|REG:U2|FFD:F3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|COUNTER_MAC:COUNTER_2|REG:U2|FFD:F2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|COUNTER_MAC:COUNTER_2|REG:U2|FFD:F1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|COUNTER_MAC:COUNTER_2|REG:U2|FFD:F0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|MUX2_1_3bit:MUX_0
+A[0] => Y.IN0
+A[1] => Y.IN0
+A[2] => Y.IN0
+B[0] => Y.IN0
+B[1] => Y.IN0
+B[2] => Y.IN0
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+Y[0] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+Y[1] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+Y[2] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|EQUAL:EQUAL_0
+TV[0] => TC.IN0
+TV[1] => TC.IN0
+TV[2] => TC.IN0
+TV[3] => TC.IN0
+Q[0] => TC.IN1
+Q[1] => TC.IN1
+Q[2] => TC.IN1
+Q[3] => TC.IN1
+TC <= TC.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|MAC:U2|EQUAL:EQUAL_1
+TV[0] => TC.IN0
+TV[1] => TC.IN0
+TV[2] => TC.IN0
+TV[3] => TC.IN0
+Q[0] => TC.IN1
+Q[1] => TC.IN1
+Q[2] => TC.IN1
+Q[3] => TC.IN1
+TC <= TC.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|ringBuffer:U2|RAM:U3
+address[0] => ram.RADDR
+address[0] => ram.WADDR
+address[1] => ram.RADDR1
+address[1] => ram.WADDR1
+address[2] => ram.RADDR2
+address[2] => ram.WADDR2
+wr => ram.WE
+din[0] => ram.DATAIN
+din[1] => ram.DATAIN1
+din[2] => ram.DATAIN2
+din[3] => ram.DATAIN3
+dout[0] <= ram.DATAOUT
+dout[1] <= ram.DATAOUT1
+dout[2] <= ram.DATAOUT2
+dout[3] <= ram.DATAOUT3
+
+
+|spaceInvaders2|keyBoardReader:U1|outputBuffer:U3
+D[0] => outputRegister:U2.D[0]
+D[1] => outputRegister:U2.D[1]
+D[2] => outputRegister:U2.D[2]
+D[3] => outputRegister:U2.D[3]
+load => BufferControl:U1.load
+ACK => BufferControl:U1.ACK
+clk => BufferControl:U1.clk
+reset => BufferControl:U1.RESET
+reset => outputRegister:U2.reset
+Q[0] <= outputRegister:U2.Q[0]
+Q[1] <= outputRegister:U2.Q[1]
+Q[2] <= outputRegister:U2.Q[2]
+Q[3] <= outputRegister:U2.Q[3]
+OBfree <= BufferControl:U1.OBfree
+Dval <= BufferControl:U1.Dval
+
+
+|spaceInvaders2|keyBoardReader:U1|outputBuffer:U3|BufferControl:U1
+load => NextState.STATE_wreg.DATAB
+load => Selector0.IN1
+ACK => NextState.STATE_Validation.DATAA
+ACK => Selector0.IN2
+ACK => Selector1.IN2
+clk => CurrentState~1.DATAIN
+RESET => CurrentState~3.DATAIN
+Wreg <= Wreg.DB_MAX_OUTPUT_PORT_TYPE
+OBfree <= OBfree.DB_MAX_OUTPUT_PORT_TYPE
+Dval <= Dval.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|outputBuffer:U3|outputRegister:U2
+D[0] => FFD:F0.D
+D[1] => FFD:F1.D
+D[2] => FFD:F2.D
+D[3] => FFD:F3.D
+Wreg => FFD:F3.CLK
+Wreg => FFD:F2.CLK
+Wreg => FFD:F1.CLK
+Wreg => FFD:F0.CLK
+reset => FFD:F3.RESET
+reset => FFD:F2.RESET
+reset => FFD:F1.RESET
+reset => FFD:F0.RESET
+Q[0] <= FFD:F0.Q
+Q[1] <= FFD:F1.Q
+Q[2] <= FFD:F2.Q
+Q[3] <= FFD:F3.Q
+
+
+|spaceInvaders2|keyBoardReader:U1|outputBuffer:U3|outputRegister:U2|FFD:F3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|outputBuffer:U3|outputRegister:U2|FFD:F2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|outputBuffer:U3|outputRegister:U2|FFD:F1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|keyBoardReader:U1|outputBuffer:U3|outputRegister:U2|FFD:F0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|UsbPort:U2
+inputPort[0] => sld_virtual_jtag:b2v_inst.ir_out[0]
+inputPort[1] => sld_virtual_jtag:b2v_inst.ir_out[1]
+inputPort[2] => sld_virtual_jtag:b2v_inst.ir_out[2]
+inputPort[3] => sld_virtual_jtag:b2v_inst.ir_out[3]
+inputPort[4] => sld_virtual_jtag:b2v_inst.ir_out[4]
+inputPort[5] => sld_virtual_jtag:b2v_inst.ir_out[5]
+inputPort[6] => sld_virtual_jtag:b2v_inst.ir_out[6]
+inputPort[7] => sld_virtual_jtag:b2v_inst.ir_out[7]
+outputPort[0] <= sld_virtual_jtag:b2v_inst.ir_in[0]
+outputPort[1] <= sld_virtual_jtag:b2v_inst.ir_in[1]
+outputPort[2] <= sld_virtual_jtag:b2v_inst.ir_in[2]
+outputPort[3] <= sld_virtual_jtag:b2v_inst.ir_in[3]
+outputPort[4] <= sld_virtual_jtag:b2v_inst.ir_in[4]
+outputPort[5] <= sld_virtual_jtag:b2v_inst.ir_in[5]
+outputPort[6] <= sld_virtual_jtag:b2v_inst.ir_in[6]
+outputPort[7] <= sld_virtual_jtag:b2v_inst.ir_in[7]
+
+
+|spaceInvaders2|UsbPort:U2|sld_virtual_jtag:b2v_inst
+tck <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.tck
+tdi <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.tdi
+ir_in[0] <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.ir_in
+ir_in[1] <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.ir_in
+ir_in[2] <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.ir_in
+ir_in[3] <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.ir_in
+ir_in[4] <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.ir_in
+ir_in[5] <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.ir_in
+ir_in[6] <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.ir_in
+ir_in[7] <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.ir_in
+tdo => tdo.IN1
+ir_out[0] => ir_out[0].IN1
+ir_out[1] => ir_out[1].IN1
+ir_out[2] => ir_out[2].IN1
+ir_out[3] => ir_out[3].IN1
+ir_out[4] => ir_out[4].IN1
+ir_out[5] => ir_out[5].IN1
+ir_out[6] => ir_out[6].IN1
+ir_out[7] => ir_out[7].IN1
+virtual_state_cdr <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.virtual_state_cdr
+virtual_state_sdr <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.virtual_state_sdr
+virtual_state_e1dr <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.virtual_state_e1dr
+virtual_state_pdr <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.virtual_state_pdr
+virtual_state_e2dr <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.virtual_state_e2dr
+virtual_state_udr <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.virtual_state_udr
+virtual_state_cir <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.virtual_state_cir
+virtual_state_uir <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.virtual_state_uir
+tms <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.tms
+jtag_state_tlr <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.jtag_state_tlr
+jtag_state_rti <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.jtag_state_rti
+jtag_state_sdrs <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.jtag_state_sdrs
+jtag_state_cdr <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.jtag_state_cdr
+jtag_state_sdr <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.jtag_state_sdr
+jtag_state_e1dr <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.jtag_state_e1dr
+jtag_state_pdr <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.jtag_state_pdr
+jtag_state_e2dr <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.jtag_state_e2dr
+jtag_state_udr <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.jtag_state_udr
+jtag_state_sirs <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.jtag_state_sirs
+jtag_state_cir <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.jtag_state_cir
+jtag_state_sir <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.jtag_state_sir
+jtag_state_e1ir <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.jtag_state_e1ir
+jtag_state_pir <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.jtag_state_pir
+jtag_state_e2ir <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.jtag_state_e2ir
+jtag_state_uir <= sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst.jtag_state_uir
+
+
+|spaceInvaders2|UsbPort:U2|sld_virtual_jtag:b2v_inst|sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst
+tck <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_tck
+tdi <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_tdi
+ir_in[0] <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_ir_in
+ir_in[1] <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_ir_in
+ir_in[2] <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_ir_in
+ir_in[3] <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_ir_in
+ir_in[4] <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_ir_in
+ir_in[5] <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_ir_in
+ir_in[6] <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_ir_in
+ir_in[7] <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_ir_in
+tdo => tdo.IN1
+ir_out[0] => ir_out[0].IN1
+ir_out[1] => ir_out[1].IN1
+ir_out[2] => ir_out[2].IN1
+ir_out[3] => ir_out[3].IN1
+ir_out[4] => ir_out[4].IN1
+ir_out[5] => ir_out[5].IN1
+ir_out[6] => ir_out[6].IN1
+ir_out[7] => ir_out[7].IN1
+virtual_state_cdr <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_virtual_state_cdr
+virtual_state_sdr <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_virtual_state_sdr
+virtual_state_e1dr <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_virtual_state_e1dr
+virtual_state_pdr <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_virtual_state_pdr
+virtual_state_e2dr <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_virtual_state_e2dr
+virtual_state_udr <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_virtual_state_udr
+virtual_state_cir <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_virtual_state_cir
+virtual_state_uir <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_virtual_state_uir
+tms <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_tms
+jtag_state_tlr <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_jtag_state_tlr
+jtag_state_rti <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_jtag_state_rti
+jtag_state_sdrs <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_jtag_state_sdrs
+jtag_state_cdr <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_jtag_state_cdr
+jtag_state_sdr <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_jtag_state_sdr
+jtag_state_e1dr <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_jtag_state_e1dr
+jtag_state_pdr <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_jtag_state_pdr
+jtag_state_e2dr <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_jtag_state_e2dr
+jtag_state_udr <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_jtag_state_udr
+jtag_state_sirs <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_jtag_state_sirs
+jtag_state_cir <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_jtag_state_cir
+jtag_state_sir <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_jtag_state_sir
+jtag_state_e1ir <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_jtag_state_e1ir
+jtag_state_pir <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_jtag_state_pir
+jtag_state_e2ir <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_jtag_state_e2ir
+jtag_state_uir <= sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst.usr_jtag_state_uir
+
+
+|spaceInvaders2|UsbPort:U2|sld_virtual_jtag:b2v_inst|sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst|sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst
+usr_tck <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_tck
+usr_tdi <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_tdi
+usr_ir_in[0] <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_ir_in
+usr_ir_in[1] <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_ir_in
+usr_ir_in[2] <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_ir_in
+usr_ir_in[3] <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_ir_in
+usr_ir_in[4] <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_ir_in
+usr_ir_in[5] <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_ir_in
+usr_ir_in[6] <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_ir_in
+usr_ir_in[7] <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_ir_in
+usr_tdo => adapted_tdo.IN1
+usr_ir_out[0] => adapted_ir_out[0].IN1
+usr_ir_out[1] => adapted_ir_out[1].IN1
+usr_ir_out[2] => adapted_ir_out[2].IN1
+usr_ir_out[3] => adapted_ir_out[3].IN1
+usr_ir_out[4] => adapted_ir_out[4].IN1
+usr_ir_out[5] => adapted_ir_out[5].IN1
+usr_ir_out[6] => adapted_ir_out[6].IN1
+usr_ir_out[7] => adapted_ir_out[7].IN1
+usr_virtual_state_cdr <= virtual_state_cdr.DB_MAX_OUTPUT_PORT_TYPE
+usr_virtual_state_sdr <= virtual_state_sdr.DB_MAX_OUTPUT_PORT_TYPE
+usr_virtual_state_e1dr <= virtual_state_e1dr.DB_MAX_OUTPUT_PORT_TYPE
+usr_virtual_state_pdr <= virtual_state_pdr.DB_MAX_OUTPUT_PORT_TYPE
+usr_virtual_state_e2dr <= virtual_state_e2dr.DB_MAX_OUTPUT_PORT_TYPE
+usr_virtual_state_udr <= virtual_state_udr.DB_MAX_OUTPUT_PORT_TYPE
+usr_virtual_state_cir <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_jtag_state_cdr
+usr_virtual_state_uir <= virtual_state_uir.DB_MAX_OUTPUT_PORT_TYPE
+usr_tms <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_tms
+usr_jtag_state_tlr <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_jtag_state_tlr
+usr_jtag_state_rti <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_jtag_state_rti
+usr_jtag_state_sdrs <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_jtag_state_sdrs
+usr_jtag_state_cdr <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_jtag_state_cdr
+usr_jtag_state_sdr <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_jtag_state_sdr
+usr_jtag_state_e1dr <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_jtag_state_e1dr
+usr_jtag_state_pdr <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_jtag_state_pdr
+usr_jtag_state_e2dr <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_jtag_state_e2dr
+usr_jtag_state_udr <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_jtag_state_udr
+usr_jtag_state_sirs <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_jtag_state_sirs
+usr_jtag_state_cir <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_jtag_state_cir
+usr_jtag_state_sir <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_jtag_state_sir
+usr_jtag_state_e1ir <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_jtag_state_e1ir
+usr_jtag_state_pir <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_jtag_state_pir
+usr_jtag_state_e2ir <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_jtag_state_e2ir
+usr_jtag_state_uir <= sld_jtag_endpoint_adapter:jtag_signal_adapter.adapted_jtag_state_uir
+raw_tck => raw_tck.IN1
+raw_tms => raw_tms.IN1
+tdi => tdi.IN1
+jtag_state_tlr => jtag_state_tlr.IN1
+jtag_state_rti => jtag_state_rti.IN1
+jtag_state_sdrs => jtag_state_sdrs.IN1
+jtag_state_cdr => jtag_state_cdr.IN1
+jtag_state_sdr => jtag_state_sdr.IN1
+jtag_state_e1dr => jtag_state_e1dr.IN1
+jtag_state_pdr => jtag_state_pdr.IN1
+jtag_state_e2dr => jtag_state_e2dr.IN1
+jtag_state_udr => jtag_state_udr.IN1
+jtag_state_sirs => jtag_state_sirs.IN1
+jtag_state_cir => jtag_state_cir.IN1
+jtag_state_sir => jtag_state_sir.IN1
+jtag_state_e1ir => jtag_state_e1ir.IN1
+jtag_state_pir => jtag_state_pir.IN1
+jtag_state_e2ir => jtag_state_e2ir.IN1
+jtag_state_uir => jtag_state_uir.IN1
+usr1 => usr1.IN1
+clr => clr.IN1
+ena => ena.IN1
+ir_in[0] => ir_in[0].IN1
+ir_in[1] => ir_in[1].IN1
+ir_in[2] => ir_in[2].IN1
+ir_in[3] => ir_in[3].IN1
+ir_in[4] => ir_in[4].IN1
+ir_in[5] => ir_in[5].IN1
+ir_in[6] => ir_in[6].IN1
+ir_in[7] => ir_in[7].IN1
+tdo <= sld_jtag_endpoint_adapter:jtag_signal_adapter.tdo
+ir_out[0] <= sld_jtag_endpoint_adapter:jtag_signal_adapter.ir_out
+ir_out[1] <= sld_jtag_endpoint_adapter:jtag_signal_adapter.ir_out
+ir_out[2] <= sld_jtag_endpoint_adapter:jtag_signal_adapter.ir_out
+ir_out[3] <= sld_jtag_endpoint_adapter:jtag_signal_adapter.ir_out
+ir_out[4] <= sld_jtag_endpoint_adapter:jtag_signal_adapter.ir_out
+ir_out[5] <= sld_jtag_endpoint_adapter:jtag_signal_adapter.ir_out
+ir_out[6] <= sld_jtag_endpoint_adapter:jtag_signal_adapter.ir_out
+ir_out[7] <= sld_jtag_endpoint_adapter:jtag_signal_adapter.ir_out
+
+
+|spaceInvaders2|UsbPort:U2|sld_virtual_jtag:b2v_inst|sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst|sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst|sld_jtag_endpoint_adapter:jtag_signal_adapter
+raw_tck => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.raw_tck
+raw_tms => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.raw_tms
+tdi => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.tdi
+vir_tdi => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.vir_tdi
+jtag_state_tlr => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.jtag_state_tlr
+jtag_state_rti => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.jtag_state_rti
+jtag_state_sdrs => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.jtag_state_sdrs
+jtag_state_cdr => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.jtag_state_cdr
+jtag_state_sdr => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.jtag_state_sdr
+jtag_state_e1dr => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.jtag_state_e1dr
+jtag_state_pdr => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.jtag_state_pdr
+jtag_state_e2dr => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.jtag_state_e2dr
+jtag_state_udr => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.jtag_state_udr
+jtag_state_sirs => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.jtag_state_sirs
+jtag_state_cir => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.jtag_state_cir
+jtag_state_sir => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.jtag_state_sir
+jtag_state_e1ir => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.jtag_state_e1ir
+jtag_state_pir => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.jtag_state_pir
+jtag_state_e2ir => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.jtag_state_e2ir
+jtag_state_uir => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.jtag_state_uir
+usr1 => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.usr1
+clr => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.clr
+ena => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.ena
+ir_in[0] => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.ir_in[0]
+ir_in[1] => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.ir_in[1]
+ir_in[2] => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.ir_in[2]
+ir_in[3] => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.ir_in[3]
+ir_in[4] => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.ir_in[4]
+ir_in[5] => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.ir_in[5]
+ir_in[6] => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.ir_in[6]
+ir_in[7] => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.ir_in[7]
+tdo <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.tdo
+ir_out[0] <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.ir_out[0]
+ir_out[1] <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.ir_out[1]
+ir_out[2] <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.ir_out[2]
+ir_out[3] <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.ir_out[3]
+ir_out[4] <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.ir_out[4]
+ir_out[5] <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.ir_out[5]
+ir_out[6] <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.ir_out[6]
+ir_out[7] <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.ir_out[7]
+adapted_tck <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_tck
+adapted_tms <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_tms
+adapted_tdi <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_tdi
+adapted_vir_tdi <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_vir_tdi
+adapted_jtag_state_tlr <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_jtag_state_tlr
+adapted_jtag_state_rti <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_jtag_state_rti
+adapted_jtag_state_sdrs <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_jtag_state_sdrs
+adapted_jtag_state_cdr <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_jtag_state_cdr
+adapted_jtag_state_sdr <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_jtag_state_sdr
+adapted_jtag_state_e1dr <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_jtag_state_e1dr
+adapted_jtag_state_pdr <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_jtag_state_pdr
+adapted_jtag_state_e2dr <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_jtag_state_e2dr
+adapted_jtag_state_udr <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_jtag_state_udr
+adapted_jtag_state_sirs <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_jtag_state_sirs
+adapted_jtag_state_cir <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_jtag_state_cir
+adapted_jtag_state_sir <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_jtag_state_sir
+adapted_jtag_state_e1ir <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_jtag_state_e1ir
+adapted_jtag_state_pir <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_jtag_state_pir
+adapted_jtag_state_e2ir <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_jtag_state_e2ir
+adapted_jtag_state_uir <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_jtag_state_uir
+adapted_usr1 <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_usr1
+adapted_clr <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_clr
+adapted_ena <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_ena
+adapted_ir_in[0] <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_ir_in[0]
+adapted_ir_in[1] <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_ir_in[1]
+adapted_ir_in[2] <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_ir_in[2]
+adapted_ir_in[3] <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_ir_in[3]
+adapted_ir_in[4] <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_ir_in[4]
+adapted_ir_in[5] <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_ir_in[5]
+adapted_ir_in[6] <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_ir_in[6]
+adapted_ir_in[7] <= sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_ir_in[7]
+adapted_tdo => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_tdo
+adapted_ir_out[0] => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_ir_out[0]
+adapted_ir_out[1] => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_ir_out[1]
+adapted_ir_out[2] => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_ir_out[2]
+adapted_ir_out[3] => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_ir_out[3]
+adapted_ir_out[4] => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_ir_out[4]
+adapted_ir_out[5] => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_ir_out[5]
+adapted_ir_out[6] => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_ir_out[6]
+adapted_ir_out[7] => sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst.adapted_ir_out[7]
+
+
+|spaceInvaders2|UsbPort:U2|sld_virtual_jtag:b2v_inst|sld_virtual_jtag_basic:sld_virtual_jtag_basic_inst|sld_virtual_jtag_impl:sld_virtual_jtag_impl_inst|sld_jtag_endpoint_adapter:jtag_signal_adapter|sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst
+raw_tck => adapted_tck.DATAIN
+raw_tms => adapted_tms.DATAIN
+tdi => adapted_tdi.DATAIN
+vir_tdi => adapted_vir_tdi.DATAIN
+jtag_state_tlr => adapted_jtag_state_tlr.DATAIN
+jtag_state_rti => adapted_jtag_state_rti.DATAIN
+jtag_state_sdrs => adapted_jtag_state_sdrs.DATAIN
+jtag_state_cdr => adapted_jtag_state_cdr.DATAIN
+jtag_state_sdr => adapted_jtag_state_sdr.DATAIN
+jtag_state_e1dr => adapted_jtag_state_e1dr.DATAIN
+jtag_state_pdr => adapted_jtag_state_pdr.DATAIN
+jtag_state_e2dr => adapted_jtag_state_e2dr.DATAIN
+jtag_state_udr => adapted_jtag_state_udr.DATAIN
+jtag_state_sirs => adapted_jtag_state_sirs.DATAIN
+jtag_state_cir => adapted_jtag_state_cir.DATAIN
+jtag_state_sir => adapted_jtag_state_sir.DATAIN
+jtag_state_e1ir => adapted_jtag_state_e1ir.DATAIN
+jtag_state_pir => adapted_jtag_state_pir.DATAIN
+jtag_state_e2ir => adapted_jtag_state_e2ir.DATAIN
+jtag_state_uir => adapted_jtag_state_uir.DATAIN
+usr1 => adapted_usr1.DATAIN
+clr => adapted_clr.DATAIN
+ena => adapted_ena.DATAIN
+ir_in[0] => adapted_ir_in[0].DATAIN
+ir_in[1] => adapted_ir_in[1].DATAIN
+ir_in[2] => adapted_ir_in[2].DATAIN
+ir_in[3] => adapted_ir_in[3].DATAIN
+ir_in[4] => adapted_ir_in[4].DATAIN
+ir_in[5] => adapted_ir_in[5].DATAIN
+ir_in[6] => adapted_ir_in[6].DATAIN
+ir_in[7] => adapted_ir_in[7].DATAIN
+tdo <= adapted_tdo.DB_MAX_OUTPUT_PORT_TYPE
+ir_out[0] <= adapted_ir_out[0].DB_MAX_OUTPUT_PORT_TYPE
+ir_out[1] <= adapted_ir_out[1].DB_MAX_OUTPUT_PORT_TYPE
+ir_out[2] <= adapted_ir_out[2].DB_MAX_OUTPUT_PORT_TYPE
+ir_out[3] <= adapted_ir_out[3].DB_MAX_OUTPUT_PORT_TYPE
+ir_out[4] <= adapted_ir_out[4].DB_MAX_OUTPUT_PORT_TYPE
+ir_out[5] <= adapted_ir_out[5].DB_MAX_OUTPUT_PORT_TYPE
+ir_out[6] <= adapted_ir_out[6].DB_MAX_OUTPUT_PORT_TYPE
+ir_out[7] <= adapted_ir_out[7].DB_MAX_OUTPUT_PORT_TYPE
+adapted_tck <= raw_tck.DB_MAX_OUTPUT_PORT_TYPE
+adapted_tms <= raw_tms.DB_MAX_OUTPUT_PORT_TYPE
+adapted_tdi <= tdi.DB_MAX_OUTPUT_PORT_TYPE
+adapted_vir_tdi <= vir_tdi.DB_MAX_OUTPUT_PORT_TYPE
+adapted_jtag_state_tlr <= jtag_state_tlr.DB_MAX_OUTPUT_PORT_TYPE
+adapted_jtag_state_rti <= jtag_state_rti.DB_MAX_OUTPUT_PORT_TYPE
+adapted_jtag_state_sdrs <= jtag_state_sdrs.DB_MAX_OUTPUT_PORT_TYPE
+adapted_jtag_state_cdr <= jtag_state_cdr.DB_MAX_OUTPUT_PORT_TYPE
+adapted_jtag_state_sdr <= jtag_state_sdr.DB_MAX_OUTPUT_PORT_TYPE
+adapted_jtag_state_e1dr <= jtag_state_e1dr.DB_MAX_OUTPUT_PORT_TYPE
+adapted_jtag_state_pdr <= jtag_state_pdr.DB_MAX_OUTPUT_PORT_TYPE
+adapted_jtag_state_e2dr <= jtag_state_e2dr.DB_MAX_OUTPUT_PORT_TYPE
+adapted_jtag_state_udr <= jtag_state_udr.DB_MAX_OUTPUT_PORT_TYPE
+adapted_jtag_state_sirs <= jtag_state_sirs.DB_MAX_OUTPUT_PORT_TYPE
+adapted_jtag_state_cir <= jtag_state_cir.DB_MAX_OUTPUT_PORT_TYPE
+adapted_jtag_state_sir <= jtag_state_sir.DB_MAX_OUTPUT_PORT_TYPE
+adapted_jtag_state_e1ir <= jtag_state_e1ir.DB_MAX_OUTPUT_PORT_TYPE
+adapted_jtag_state_pir <= jtag_state_pir.DB_MAX_OUTPUT_PORT_TYPE
+adapted_jtag_state_e2ir <= jtag_state_e2ir.DB_MAX_OUTPUT_PORT_TYPE
+adapted_jtag_state_uir <= jtag_state_uir.DB_MAX_OUTPUT_PORT_TYPE
+adapted_usr1 <= usr1.DB_MAX_OUTPUT_PORT_TYPE
+adapted_clr <= clr.DB_MAX_OUTPUT_PORT_TYPE
+adapted_ena <= ena.DB_MAX_OUTPUT_PORT_TYPE
+adapted_ir_in[0] <= ir_in[0].DB_MAX_OUTPUT_PORT_TYPE
+adapted_ir_in[1] <= ir_in[1].DB_MAX_OUTPUT_PORT_TYPE
+adapted_ir_in[2] <= ir_in[2].DB_MAX_OUTPUT_PORT_TYPE
+adapted_ir_in[3] <= ir_in[3].DB_MAX_OUTPUT_PORT_TYPE
+adapted_ir_in[4] <= ir_in[4].DB_MAX_OUTPUT_PORT_TYPE
+adapted_ir_in[5] <= ir_in[5].DB_MAX_OUTPUT_PORT_TYPE
+adapted_ir_in[6] <= ir_in[6].DB_MAX_OUTPUT_PORT_TYPE
+adapted_ir_in[7] <= ir_in[7].DB_MAX_OUTPUT_PORT_TYPE
+adapted_tdo => tdo.DATAIN
+adapted_ir_out[0] => ir_out[0].DATAIN
+adapted_ir_out[1] => ir_out[1].DATAIN
+adapted_ir_out[2] => ir_out[2].DATAIN
+adapted_ir_out[3] => ir_out[3].DATAIN
+adapted_ir_out[4] => ir_out[4].DATAIN
+adapted_ir_out[5] => ir_out[5].DATAIN
+adapted_ir_out[6] => ir_out[6].DATAIN
+adapted_ir_out[7] => ir_out[7].DATAIN
+
+
+|spaceInvaders2|SLCDC:U3
+SS => FFD:Flip_Flop2.D
+SCLK => FFD:Flip_Flop0.D
+SDX => FFD:Flip_Flop1.D
+reset => FFD:Flip_Flop0.RESET
+reset => FFD:Flip_Flop1.RESET
+reset => FFD:Flip_Flop2.RESET
+reset => Serial_Receiver:U1.reset
+reset => LCD_dispatcher:U2.reset
+clk => FFD:Flip_Flop0.CLK
+clk => FFD:Flip_Flop1.CLK
+clk => FFD:Flip_Flop2.CLK
+clk => Serial_Receiver:U1.clk
+clk => LCD_dispatcher:U2.clk
+WrL <= LCD_dispatcher:U2.Wrl
+Dout[0] <= LCD_dispatcher:U2.Dout[0]
+Dout[1] <= LCD_dispatcher:U2.Dout[1]
+Dout[2] <= LCD_dispatcher:U2.Dout[2]
+Dout[3] <= LCD_dispatcher:U2.Dout[3]
+Dout[4] <= LCD_dispatcher:U2.Dout[4]
+Dout[5] <= LCD_dispatcher:U2.Dout[5]
+Dout[6] <= LCD_dispatcher:U2.Dout[6]
+Dout[7] <= LCD_dispatcher:U2.Dout[7]
+Dout[8] <= LCD_dispatcher:U2.Dout[8]
+
+
+|spaceInvaders2|SLCDC:U3|FFD:Flip_Flop0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|FFD:Flip_Flop1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|FFD:Flip_Flop2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1
+SDX => Parity_Check:U2.data
+SDX => SHIFT_REG:U3.data
+SCLK => Parity_Check:U2.CLK
+SCLK => SHIFT_REG:U3.SCLK
+SCLK => COUNTER:U4.SCLK
+SS => Serial_Control:U1.SS
+accept => Serial_Control:U1.accept
+reset => Serial_Control:U1.reset
+reset => SHIFT_REG:U3.Reset
+clk => Serial_Control:U1.clk
+D[0] <= SHIFT_REG:U3.D[0]
+D[1] <= SHIFT_REG:U3.D[1]
+D[2] <= SHIFT_REG:U3.D[2]
+D[3] <= SHIFT_REG:U3.D[3]
+D[4] <= SHIFT_REG:U3.D[4]
+D[5] <= SHIFT_REG:U3.D[5]
+D[6] <= SHIFT_REG:U3.D[6]
+D[7] <= SHIFT_REG:U3.D[7]
+D[8] <= SHIFT_REG:U3.D[8]
+DXval <= Serial_Control:U1.DXval
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Serial_Control:U1
+SS => GenerateNextState.IN0
+SS => GenerateNextState.IN0
+SS => GenerateNextState.IN0
+SS => Selector7.IN4
+SS => NextState.STATE_Done.OUTPUTSELECT
+SS => NextState.STATE_Done.IN1
+SS => NextState.STATE_Start.OUTPUTSELECT
+SS => Selector3.IN1
+SS => GenerateNextState.IN0
+SS => Selector5.IN2
+accept => Selector0.IN2
+accept => Selector1.IN2
+accept => Selector7.IN2
+pflag => GenerateNextState.IN1
+pflag => GenerateNextState.IN1
+dflag => NextState.STATE_Done.IN1
+dflag => NextState.STATE_Data.OUTPUTSELECT
+dflag => NextState.STATE_Start.OUTPUTSELECT
+dflag => Selector3.IN3
+dflag => GenerateNextState.IN1
+dflag => GenerateNextState.IN1
+RXerror => GenerateNextState.IN1
+RXerror => GenerateNextState.IN1
+reset => CurrentState~3.DATAIN
+clk => CurrentState~1.DATAIN
+WR <= WR.DB_MAX_OUTPUT_PORT_TYPE
+init <= init.DB_MAX_OUTPUT_PORT_TYPE
+DXval <= DXval.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Parity_Check:U2
+data => adder4bits:U1.B[0]
+CLK => REG:U2.CLK
+init => REG:U2.reset
+error <= REG:U2.Q[0]
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Parity_Check:U2|adder4bits:U1
+A[0] => FA:U1.A
+A[1] => FA:U2.A
+A[2] => FA:U3.A
+A[3] => FA:U4.A
+B[0] => FA:U1.B
+B[1] => FA:U2.B
+B[2] => FA:U3.B
+B[3] => FA:U4.B
+Ci => FA:U1.Ci
+S[0] <= FA:U1.S
+S[1] <= FA:U2.S
+S[2] <= FA:U3.S
+S[3] <= FA:U4.S
+Co <= FA:U4.Co
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Parity_Check:U2|adder4bits:U1|FA:U1
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Parity_Check:U2|adder4bits:U1|FA:U1|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Parity_Check:U2|adder4bits:U1|FA:U1|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Parity_Check:U2|adder4bits:U1|FA:U2
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Parity_Check:U2|adder4bits:U1|FA:U2|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Parity_Check:U2|adder4bits:U1|FA:U2|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Parity_Check:U2|adder4bits:U1|FA:U3
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Parity_Check:U2|adder4bits:U1|FA:U3|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Parity_Check:U2|adder4bits:U1|FA:U3|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Parity_Check:U2|adder4bits:U1|FA:U4
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Parity_Check:U2|adder4bits:U1|FA:U4|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Parity_Check:U2|adder4bits:U1|FA:U4|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Parity_Check:U2|REG:U2
+Y[0] => FFD:F0.D
+Y[1] => FFD:F1.D
+Y[2] => FFD:F2.D
+Y[3] => FFD:F3.D
+reset => FFD:F3.RESET
+reset => FFD:F2.RESET
+reset => FFD:F1.RESET
+reset => FFD:F0.RESET
+CLK => FFD:F3.CLK
+CLK => FFD:F2.CLK
+CLK => FFD:F1.CLK
+CLK => FFD:F0.CLK
+Q[0] <= FFD:F0.Q
+Q[1] <= FFD:F1.Q
+Q[2] <= FFD:F2.Q
+Q[3] <= FFD:F3.Q
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Parity_Check:U2|REG:U2|FFD:F3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Parity_Check:U2|REG:U2|FFD:F2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Parity_Check:U2|REG:U2|FFD:F1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|Parity_Check:U2|REG:U2|FFD:F0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|SHIFT_REG:U3
+data => FFD:U0.D
+SCLK => FFD:U0.CLK
+SCLK => FFD:U1.CLK
+SCLK => FFD:U2.CLK
+SCLK => FFD:U3.CLK
+SCLK => FFD:U4.CLK
+SCLK => FFD:U5.CLK
+SCLK => FFD:U6.CLK
+SCLK => FFD:U7.CLK
+SCLK => FFD:U8.CLK
+enableShift => FFD:U0.EN
+enableShift => FFD:U1.EN
+enableShift => FFD:U2.EN
+enableShift => FFD:U3.EN
+enableShift => FFD:U4.EN
+enableShift => FFD:U5.EN
+enableShift => FFD:U6.EN
+enableShift => FFD:U7.EN
+enableShift => FFD:U8.EN
+Reset => FFD:U0.RESET
+Reset => FFD:U1.RESET
+Reset => FFD:U2.RESET
+Reset => FFD:U3.RESET
+Reset => FFD:U4.RESET
+Reset => FFD:U5.RESET
+Reset => FFD:U6.RESET
+Reset => FFD:U7.RESET
+Reset => FFD:U8.RESET
+D[0] <= FFD:U8.Q
+D[1] <= FFD:U7.Q
+D[2] <= FFD:U6.Q
+D[3] <= FFD:U5.Q
+D[4] <= FFD:U4.Q
+D[5] <= FFD:U3.Q
+D[6] <= FFD:U2.Q
+D[7] <= FFD:U1.Q
+D[8] <= FFD:U0.Q
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|SHIFT_REG:U3|FFD:U0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|SHIFT_REG:U3|FFD:U1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|SHIFT_REG:U3|FFD:U2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|SHIFT_REG:U3|FFD:U3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|SHIFT_REG:U3|FFD:U4
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|SHIFT_REG:U3|FFD:U5
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|SHIFT_REG:U3|FFD:U6
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|SHIFT_REG:U3|FFD:U7
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|SHIFT_REG:U3|FFD:U8
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|COUNTER:U4
+PL => MUX2_1_4bit:U2.S
+CE => adder4bits:U1.B[0]
+SCLK => REG:U3.CLK
+DataIn[0] => MUX2_1_4bit:U2.B[0]
+DataIn[1] => MUX2_1_4bit:U2.B[1]
+DataIn[2] => MUX2_1_4bit:U2.B[2]
+DataIn[3] => MUX2_1_4bit:U2.B[3]
+reset => REG:U3.reset
+TC <= comb.DB_MAX_OUTPUT_PORT_TYPE
+Q[0] <= REG:U3.Q[0]
+Q[1] <= REG:U3.Q[1]
+Q[2] <= REG:U3.Q[2]
+Q[3] <= REG:U3.Q[3]
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|COUNTER:U4|adder4bits:U1
+A[0] => FA:U1.A
+A[1] => FA:U2.A
+A[2] => FA:U3.A
+A[3] => FA:U4.A
+B[0] => FA:U1.B
+B[1] => FA:U2.B
+B[2] => FA:U3.B
+B[3] => FA:U4.B
+Ci => FA:U1.Ci
+S[0] <= FA:U1.S
+S[1] <= FA:U2.S
+S[2] <= FA:U3.S
+S[3] <= FA:U4.S
+Co <= FA:U4.Co
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|COUNTER:U4|adder4bits:U1|FA:U1
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|COUNTER:U4|adder4bits:U1|FA:U1|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|COUNTER:U4|adder4bits:U1|FA:U1|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|COUNTER:U4|adder4bits:U1|FA:U2
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|COUNTER:U4|adder4bits:U1|FA:U2|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|COUNTER:U4|adder4bits:U1|FA:U2|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|COUNTER:U4|adder4bits:U1|FA:U3
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|COUNTER:U4|adder4bits:U1|FA:U3|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|COUNTER:U4|adder4bits:U1|FA:U3|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|COUNTER:U4|adder4bits:U1|FA:U4
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|COUNTER:U4|adder4bits:U1|FA:U4|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|COUNTER:U4|adder4bits:U1|FA:U4|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|COUNTER:U4|MUX2_1_4bit:U2
+A[0] => Y.IN0
+A[1] => Y.IN0
+A[2] => Y.IN0
+A[3] => Y.IN0
+B[0] => Y.IN0
+B[1] => Y.IN0
+B[2] => Y.IN0
+B[3] => Y.IN0
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+Y[0] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+Y[1] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+Y[2] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+Y[3] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|COUNTER:U4|REG:U3
+Y[0] => FFD:F0.D
+Y[1] => FFD:F1.D
+Y[2] => FFD:F2.D
+Y[3] => FFD:F3.D
+reset => FFD:F3.RESET
+reset => FFD:F2.RESET
+reset => FFD:F1.RESET
+reset => FFD:F0.RESET
+CLK => FFD:F3.CLK
+CLK => FFD:F2.CLK
+CLK => FFD:F1.CLK
+CLK => FFD:F0.CLK
+Q[0] <= FFD:F0.Q
+Q[1] <= FFD:F1.Q
+Q[2] <= FFD:F2.Q
+Q[3] <= FFD:F3.Q
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|COUNTER:U4|REG:U3|FFD:F3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|COUNTER:U4|REG:U3|FFD:F2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|COUNTER:U4|REG:U3|FFD:F1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|COUNTER:U4|REG:U3|FFD:F0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|EQUAL:EQUAL_9
+TV[0] => TC.IN0
+TV[1] => TC.IN0
+TV[2] => TC.IN0
+TV[3] => TC.IN0
+Q[0] => TC.IN1
+Q[1] => TC.IN1
+Q[2] => TC.IN1
+Q[3] => TC.IN1
+TC <= TC.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|Serial_Receiver:U1|EQUAL:EQUAL_10
+TV[0] => TC.IN0
+TV[1] => TC.IN0
+TV[2] => TC.IN0
+TV[3] => TC.IN0
+Q[0] => TC.IN1
+Q[1] => TC.IN1
+Q[2] => TC.IN1
+Q[3] => TC.IN1
+TC <= TC.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|LCD_dispatcher:U2
+Dval => NextState.STATE_RECIVE.DATAB
+Dval => Selector1.IN2
+Dval => Selector0.IN1
+Din[0] => Dout[0].DATAIN
+Din[1] => Dout[1].DATAIN
+Din[2] => Dout[2].DATAIN
+Din[3] => Dout[3].DATAIN
+Din[4] => Dout[4].DATAIN
+Din[5] => Dout[5].DATAIN
+Din[6] => Dout[6].DATAIN
+Din[7] => Dout[7].DATAIN
+Din[8] => Dout[8].DATAIN
+clk => CLKDIV:U1.clk_in
+reset => CurrentState~3.DATAIN
+Wrl <= Wrl.DB_MAX_OUTPUT_PORT_TYPE
+Dout[0] <= Din[0].DB_MAX_OUTPUT_PORT_TYPE
+Dout[1] <= Din[1].DB_MAX_OUTPUT_PORT_TYPE
+Dout[2] <= Din[2].DB_MAX_OUTPUT_PORT_TYPE
+Dout[3] <= Din[3].DB_MAX_OUTPUT_PORT_TYPE
+Dout[4] <= Din[4].DB_MAX_OUTPUT_PORT_TYPE
+Dout[5] <= Din[5].DB_MAX_OUTPUT_PORT_TYPE
+Dout[6] <= Din[6].DB_MAX_OUTPUT_PORT_TYPE
+Dout[7] <= Din[7].DB_MAX_OUTPUT_PORT_TYPE
+Dout[8] <= Din[8].DB_MAX_OUTPUT_PORT_TYPE
+done <= done.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SLCDC:U3|LCD_dispatcher:U2|CLKDIV:U1
+clk_in => tmp.CLK
+clk_in => count[0].CLK
+clk_in => count[1].CLK
+clk_in => count[2].CLK
+clk_in => count[3].CLK
+clk_in => count[4].CLK
+clk_in => count[5].CLK
+clk_in => count[6].CLK
+clk_in => count[7].CLK
+clk_in => count[8].CLK
+clk_in => count[9].CLK
+clk_in => count[10].CLK
+clk_in => count[11].CLK
+clk_in => count[12].CLK
+clk_in => count[13].CLK
+clk_in => count[14].CLK
+clk_in => count[15].CLK
+clk_in => count[16].CLK
+clk_in => count[17].CLK
+clk_in => count[18].CLK
+clk_in => count[19].CLK
+clk_in => count[20].CLK
+clk_in => count[21].CLK
+clk_in => count[22].CLK
+clk_in => count[23].CLK
+clk_in => count[24].CLK
+clk_in => count[25].CLK
+clk_in => count[26].CLK
+clk_in => count[27].CLK
+clk_in => count[28].CLK
+clk_in => count[29].CLK
+clk_in => count[30].CLK
+clk_in => count[31].CLK
+clk_out <= tmp.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4
+SS => FFD:Flip_Flop2.D
+SCLK => FFD:Flip_Flop0.D
+SDX => FFD:Flip_Flop1.D
+reset => FFD:Flip_Flop0.RESET
+reset => FFD:Flip_Flop1.RESET
+reset => FFD:Flip_Flop2.RESET
+reset => Serial_ReceiverSSC:U1.reset
+reset => Score_dispatcher:U2.reset
+clk => FFD:Flip_Flop0.CLK
+clk => FFD:Flip_Flop1.CLK
+clk => FFD:Flip_Flop2.CLK
+clk => Serial_ReceiverSSC:U1.clk
+clk => Score_dispatcher:U2.clk
+WrD <= Score_dispatcher:U2.WrD
+Dout[0] <= Score_dispatcher:U2.Dout[0]
+Dout[1] <= Score_dispatcher:U2.Dout[1]
+Dout[2] <= Score_dispatcher:U2.Dout[2]
+Dout[3] <= Score_dispatcher:U2.Dout[3]
+Dout[4] <= Score_dispatcher:U2.Dout[4]
+Dout[5] <= Score_dispatcher:U2.Dout[5]
+Dout[6] <= Score_dispatcher:U2.Dout[6]
+
+
+|spaceInvaders2|SSC:U4|FFD:Flip_Flop0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|FFD:Flip_Flop1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|FFD:Flip_Flop2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1
+SDX => Parity_Check:U2.data
+SDX => SHIFT_REG_SSC:U3.data
+SCLK => Parity_Check:U2.CLK
+SCLK => SHIFT_REG_SSC:U3.SCLK
+SCLK => COUNTER:U4.SCLK
+SS => Serial_Control:U1.SS
+accept => Serial_Control:U1.accept
+reset => Serial_Control:U1.reset
+reset => SHIFT_REG_SSC:U3.Reset
+clk => Serial_Control:U1.clk
+D[0] <= SHIFT_REG_SSC:U3.D[0]
+D[1] <= SHIFT_REG_SSC:U3.D[1]
+D[2] <= SHIFT_REG_SSC:U3.D[2]
+D[3] <= SHIFT_REG_SSC:U3.D[3]
+D[4] <= SHIFT_REG_SSC:U3.D[4]
+D[5] <= SHIFT_REG_SSC:U3.D[5]
+D[6] <= SHIFT_REG_SSC:U3.D[6]
+DXval <= Serial_Control:U1.DXval
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Serial_Control:U1
+SS => GenerateNextState.IN0
+SS => GenerateNextState.IN0
+SS => GenerateNextState.IN0
+SS => Selector7.IN4
+SS => NextState.STATE_Done.OUTPUTSELECT
+SS => NextState.STATE_Done.IN1
+SS => NextState.STATE_Start.OUTPUTSELECT
+SS => Selector3.IN1
+SS => GenerateNextState.IN0
+SS => Selector5.IN2
+accept => Selector0.IN2
+accept => Selector1.IN2
+accept => Selector7.IN2
+pflag => GenerateNextState.IN1
+pflag => GenerateNextState.IN1
+dflag => NextState.STATE_Done.IN1
+dflag => NextState.STATE_Data.OUTPUTSELECT
+dflag => NextState.STATE_Start.OUTPUTSELECT
+dflag => Selector3.IN3
+dflag => GenerateNextState.IN1
+dflag => GenerateNextState.IN1
+RXerror => GenerateNextState.IN1
+RXerror => GenerateNextState.IN1
+reset => CurrentState~3.DATAIN
+clk => CurrentState~1.DATAIN
+WR <= WR.DB_MAX_OUTPUT_PORT_TYPE
+init <= init.DB_MAX_OUTPUT_PORT_TYPE
+DXval <= DXval.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Parity_Check:U2
+data => adder4bits:U1.B[0]
+CLK => REG:U2.CLK
+init => REG:U2.reset
+error <= REG:U2.Q[0]
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Parity_Check:U2|adder4bits:U1
+A[0] => FA:U1.A
+A[1] => FA:U2.A
+A[2] => FA:U3.A
+A[3] => FA:U4.A
+B[0] => FA:U1.B
+B[1] => FA:U2.B
+B[2] => FA:U3.B
+B[3] => FA:U4.B
+Ci => FA:U1.Ci
+S[0] <= FA:U1.S
+S[1] <= FA:U2.S
+S[2] <= FA:U3.S
+S[3] <= FA:U4.S
+Co <= FA:U4.Co
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Parity_Check:U2|adder4bits:U1|FA:U1
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Parity_Check:U2|adder4bits:U1|FA:U1|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Parity_Check:U2|adder4bits:U1|FA:U1|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Parity_Check:U2|adder4bits:U1|FA:U2
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Parity_Check:U2|adder4bits:U1|FA:U2|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Parity_Check:U2|adder4bits:U1|FA:U2|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Parity_Check:U2|adder4bits:U1|FA:U3
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Parity_Check:U2|adder4bits:U1|FA:U3|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Parity_Check:U2|adder4bits:U1|FA:U3|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Parity_Check:U2|adder4bits:U1|FA:U4
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Parity_Check:U2|adder4bits:U1|FA:U4|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Parity_Check:U2|adder4bits:U1|FA:U4|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Parity_Check:U2|REG:U2
+Y[0] => FFD:F0.D
+Y[1] => FFD:F1.D
+Y[2] => FFD:F2.D
+Y[3] => FFD:F3.D
+reset => FFD:F3.RESET
+reset => FFD:F2.RESET
+reset => FFD:F1.RESET
+reset => FFD:F0.RESET
+CLK => FFD:F3.CLK
+CLK => FFD:F2.CLK
+CLK => FFD:F1.CLK
+CLK => FFD:F0.CLK
+Q[0] <= FFD:F0.Q
+Q[1] <= FFD:F1.Q
+Q[2] <= FFD:F2.Q
+Q[3] <= FFD:F3.Q
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Parity_Check:U2|REG:U2|FFD:F3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Parity_Check:U2|REG:U2|FFD:F2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Parity_Check:U2|REG:U2|FFD:F1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|Parity_Check:U2|REG:U2|FFD:F0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|SHIFT_REG_SSC:U3
+data => FFD:U0.D
+SCLK => FFD:U0.CLK
+SCLK => FFD:U1.CLK
+SCLK => FFD:U2.CLK
+SCLK => FFD:U3.CLK
+SCLK => FFD:U4.CLK
+SCLK => FFD:U5.CLK
+SCLK => FFD:U6.CLK
+enableShift => FFD:U0.EN
+enableShift => FFD:U1.EN
+enableShift => FFD:U2.EN
+enableShift => FFD:U3.EN
+enableShift => FFD:U4.EN
+enableShift => FFD:U5.EN
+enableShift => FFD:U6.EN
+Reset => FFD:U0.RESET
+Reset => FFD:U1.RESET
+Reset => FFD:U2.RESET
+Reset => FFD:U3.RESET
+Reset => FFD:U4.RESET
+Reset => FFD:U5.RESET
+Reset => FFD:U6.RESET
+D[0] <= FFD:U6.Q
+D[1] <= FFD:U5.Q
+D[2] <= FFD:U4.Q
+D[3] <= FFD:U3.Q
+D[4] <= FFD:U2.Q
+D[5] <= FFD:U1.Q
+D[6] <= FFD:U0.Q
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|SHIFT_REG_SSC:U3|FFD:U0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|SHIFT_REG_SSC:U3|FFD:U1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|SHIFT_REG_SSC:U3|FFD:U2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|SHIFT_REG_SSC:U3|FFD:U3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|SHIFT_REG_SSC:U3|FFD:U4
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|SHIFT_REG_SSC:U3|FFD:U5
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|SHIFT_REG_SSC:U3|FFD:U6
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|COUNTER:U4
+PL => MUX2_1_4bit:U2.S
+CE => adder4bits:U1.B[0]
+SCLK => REG:U3.CLK
+DataIn[0] => MUX2_1_4bit:U2.B[0]
+DataIn[1] => MUX2_1_4bit:U2.B[1]
+DataIn[2] => MUX2_1_4bit:U2.B[2]
+DataIn[3] => MUX2_1_4bit:U2.B[3]
+reset => REG:U3.reset
+TC <= comb.DB_MAX_OUTPUT_PORT_TYPE
+Q[0] <= REG:U3.Q[0]
+Q[1] <= REG:U3.Q[1]
+Q[2] <= REG:U3.Q[2]
+Q[3] <= REG:U3.Q[3]
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|COUNTER:U4|adder4bits:U1
+A[0] => FA:U1.A
+A[1] => FA:U2.A
+A[2] => FA:U3.A
+A[3] => FA:U4.A
+B[0] => FA:U1.B
+B[1] => FA:U2.B
+B[2] => FA:U3.B
+B[3] => FA:U4.B
+Ci => FA:U1.Ci
+S[0] <= FA:U1.S
+S[1] <= FA:U2.S
+S[2] <= FA:U3.S
+S[3] <= FA:U4.S
+Co <= FA:U4.Co
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|COUNTER:U4|adder4bits:U1|FA:U1
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|COUNTER:U4|adder4bits:U1|FA:U1|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|COUNTER:U4|adder4bits:U1|FA:U1|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|COUNTER:U4|adder4bits:U1|FA:U2
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|COUNTER:U4|adder4bits:U1|FA:U2|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|COUNTER:U4|adder4bits:U1|FA:U2|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|COUNTER:U4|adder4bits:U1|FA:U3
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|COUNTER:U4|adder4bits:U1|FA:U3|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|COUNTER:U4|adder4bits:U1|FA:U3|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|COUNTER:U4|adder4bits:U1|FA:U4
+A => HA:U1.A
+B => HA:U1.B
+Ci => HA:U2.B
+S <= HA:U2.S
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|COUNTER:U4|adder4bits:U1|FA:U4|HA:U1
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|COUNTER:U4|adder4bits:U1|FA:U4|HA:U2
+A => S.IN0
+A => Co.IN0
+B => S.IN1
+B => Co.IN1
+S <= S.DB_MAX_OUTPUT_PORT_TYPE
+Co <= Co.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|COUNTER:U4|MUX2_1_4bit:U2
+A[0] => Y.IN0
+A[1] => Y.IN0
+A[2] => Y.IN0
+A[3] => Y.IN0
+B[0] => Y.IN0
+B[1] => Y.IN0
+B[2] => Y.IN0
+B[3] => Y.IN0
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+S => Y.IN1
+Y[0] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+Y[1] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+Y[2] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+Y[3] <= Y.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|COUNTER:U4|REG:U3
+Y[0] => FFD:F0.D
+Y[1] => FFD:F1.D
+Y[2] => FFD:F2.D
+Y[3] => FFD:F3.D
+reset => FFD:F3.RESET
+reset => FFD:F2.RESET
+reset => FFD:F1.RESET
+reset => FFD:F0.RESET
+CLK => FFD:F3.CLK
+CLK => FFD:F2.CLK
+CLK => FFD:F1.CLK
+CLK => FFD:F0.CLK
+Q[0] <= FFD:F0.Q
+Q[1] <= FFD:F1.Q
+Q[2] <= FFD:F2.Q
+Q[3] <= FFD:F3.Q
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|COUNTER:U4|REG:U3|FFD:F3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|COUNTER:U4|REG:U3|FFD:F2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|COUNTER:U4|REG:U3|FFD:F1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|COUNTER:U4|REG:U3|FFD:F0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|EQUAL:EQUAL_7
+TV[0] => TC.IN0
+TV[1] => TC.IN0
+TV[2] => TC.IN0
+TV[3] => TC.IN0
+Q[0] => TC.IN1
+Q[1] => TC.IN1
+Q[2] => TC.IN1
+Q[3] => TC.IN1
+TC <= TC.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Serial_ReceiverSSC:U1|EQUAL:EQUAL_8
+TV[0] => TC.IN0
+TV[1] => TC.IN0
+TV[2] => TC.IN0
+TV[3] => TC.IN0
+Q[0] => TC.IN1
+Q[1] => TC.IN1
+Q[2] => TC.IN1
+Q[3] => TC.IN1
+TC <= TC.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|SSC:U4|Score_dispatcher:U2
+Dval => NextState.STATE_RECIVE.DATAB
+Dval => Selector1.IN2
+Dval => Selector0.IN1
+Din[0] => Dout[0].DATAIN
+Din[1] => Dout[1].DATAIN
+Din[2] => Dout[2].DATAIN
+Din[3] => Dout[3].DATAIN
+Din[4] => Dout[4].DATAIN
+Din[5] => Dout[5].DATAIN
+Din[6] => Dout[6].DATAIN
+clk => CurrentState~1.DATAIN
+reset => CurrentState~3.DATAIN
+WrD <= WrD.DB_MAX_OUTPUT_PORT_TYPE
+Dout[0] <= Din[0].DB_MAX_OUTPUT_PORT_TYPE
+Dout[1] <= Din[1].DB_MAX_OUTPUT_PORT_TYPE
+Dout[2] <= Din[2].DB_MAX_OUTPUT_PORT_TYPE
+Dout[3] <= Din[3].DB_MAX_OUTPUT_PORT_TYPE
+Dout[4] <= Din[4].DB_MAX_OUTPUT_PORT_TYPE
+Dout[5] <= Din[5].DB_MAX_OUTPUT_PORT_TYPE
+Dout[6] <= Din[6].DB_MAX_OUTPUT_PORT_TYPE
+done <= done.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5
+set => reg_4bit:circuit_gen:0:in_reg.clk
+set => reg_4bit:circuit_gen:0:out_reg.clk
+set => reg_4bit:circuit_gen:1:in_reg.clk
+set => reg_4bit:circuit_gen:1:out_reg.clk
+set => reg_4bit:circuit_gen:2:in_reg.clk
+set => reg_4bit:circuit_gen:2:out_reg.clk
+set => reg_4bit:circuit_gen:3:in_reg.clk
+set => reg_4bit:circuit_gen:3:out_reg.clk
+set => reg_4bit:circuit_gen:4:in_reg.clk
+set => reg_4bit:circuit_gen:4:out_reg.clk
+set => reg_4bit:circuit_gen:5:in_reg.clk
+set => reg_4bit:circuit_gen:5:out_reg.clk
+set => FFD:clear_reg.clk
+cmd[0] => dec_3_8:decoder.addr[0]
+cmd[1] => dec_3_8:decoder.addr[1]
+cmd[2] => dec_3_8:decoder.addr[2]
+data[0] => reg_4bit:circuit_gen:0:in_reg.d[0]
+data[0] => reg_4bit:circuit_gen:1:in_reg.d[0]
+data[0] => reg_4bit:circuit_gen:2:in_reg.d[0]
+data[0] => reg_4bit:circuit_gen:3:in_reg.d[0]
+data[0] => reg_4bit:circuit_gen:4:in_reg.d[0]
+data[0] => reg_4bit:circuit_gen:5:in_reg.d[0]
+data[0] => FFD:clear_reg.d
+data[1] => reg_4bit:circuit_gen:0:in_reg.d[1]
+data[1] => reg_4bit:circuit_gen:1:in_reg.d[1]
+data[1] => reg_4bit:circuit_gen:2:in_reg.d[1]
+data[1] => reg_4bit:circuit_gen:3:in_reg.d[1]
+data[1] => reg_4bit:circuit_gen:4:in_reg.d[1]
+data[1] => reg_4bit:circuit_gen:5:in_reg.d[1]
+data[2] => reg_4bit:circuit_gen:0:in_reg.d[2]
+data[2] => reg_4bit:circuit_gen:1:in_reg.d[2]
+data[2] => reg_4bit:circuit_gen:2:in_reg.d[2]
+data[2] => reg_4bit:circuit_gen:3:in_reg.d[2]
+data[2] => reg_4bit:circuit_gen:4:in_reg.d[2]
+data[2] => reg_4bit:circuit_gen:5:in_reg.d[2]
+data[3] => reg_4bit:circuit_gen:0:in_reg.d[3]
+data[3] => reg_4bit:circuit_gen:1:in_reg.d[3]
+data[3] => reg_4bit:circuit_gen:2:in_reg.d[3]
+data[3] => reg_4bit:circuit_gen:3:in_reg.d[3]
+data[3] => reg_4bit:circuit_gen:4:in_reg.d[3]
+data[3] => reg_4bit:circuit_gen:5:in_reg.d[3]
+HEX0[0] <= dec2hex:circuit_gen:0:hex_digit.dout[0]
+HEX0[1] <= dec2hex:circuit_gen:0:hex_digit.dout[1]
+HEX0[2] <= dec2hex:circuit_gen:0:hex_digit.dout[2]
+HEX0[3] <= dec2hex:circuit_gen:0:hex_digit.dout[3]
+HEX0[4] <= dec2hex:circuit_gen:0:hex_digit.dout[4]
+HEX0[5] <= dec2hex:circuit_gen:0:hex_digit.dout[5]
+HEX0[6] <= dec2hex:circuit_gen:0:hex_digit.dout[6]
+HEX0[7] <= dec2hex:circuit_gen:0:hex_digit.dout[7]
+HEX1[0] <= dec2hex:circuit_gen:1:hex_digit.dout[0]
+HEX1[1] <= dec2hex:circuit_gen:1:hex_digit.dout[1]
+HEX1[2] <= dec2hex:circuit_gen:1:hex_digit.dout[2]
+HEX1[3] <= dec2hex:circuit_gen:1:hex_digit.dout[3]
+HEX1[4] <= dec2hex:circuit_gen:1:hex_digit.dout[4]
+HEX1[5] <= dec2hex:circuit_gen:1:hex_digit.dout[5]
+HEX1[6] <= dec2hex:circuit_gen:1:hex_digit.dout[6]
+HEX1[7] <= dec2hex:circuit_gen:1:hex_digit.dout[7]
+HEX2[0] <= dec2hex:circuit_gen:2:hex_digit.dout[0]
+HEX2[1] <= dec2hex:circuit_gen:2:hex_digit.dout[1]
+HEX2[2] <= dec2hex:circuit_gen:2:hex_digit.dout[2]
+HEX2[3] <= dec2hex:circuit_gen:2:hex_digit.dout[3]
+HEX2[4] <= dec2hex:circuit_gen:2:hex_digit.dout[4]
+HEX2[5] <= dec2hex:circuit_gen:2:hex_digit.dout[5]
+HEX2[6] <= dec2hex:circuit_gen:2:hex_digit.dout[6]
+HEX2[7] <= dec2hex:circuit_gen:2:hex_digit.dout[7]
+HEX3[0] <= dec2hex:circuit_gen:3:hex_digit.dout[0]
+HEX3[1] <= dec2hex:circuit_gen:3:hex_digit.dout[1]
+HEX3[2] <= dec2hex:circuit_gen:3:hex_digit.dout[2]
+HEX3[3] <= dec2hex:circuit_gen:3:hex_digit.dout[3]
+HEX3[4] <= dec2hex:circuit_gen:3:hex_digit.dout[4]
+HEX3[5] <= dec2hex:circuit_gen:3:hex_digit.dout[5]
+HEX3[6] <= dec2hex:circuit_gen:3:hex_digit.dout[6]
+HEX3[7] <= dec2hex:circuit_gen:3:hex_digit.dout[7]
+HEX4[0] <= dec2hex:circuit_gen:4:hex_digit.dout[0]
+HEX4[1] <= dec2hex:circuit_gen:4:hex_digit.dout[1]
+HEX4[2] <= dec2hex:circuit_gen:4:hex_digit.dout[2]
+HEX4[3] <= dec2hex:circuit_gen:4:hex_digit.dout[3]
+HEX4[4] <= dec2hex:circuit_gen:4:hex_digit.dout[4]
+HEX4[5] <= dec2hex:circuit_gen:4:hex_digit.dout[5]
+HEX4[6] <= dec2hex:circuit_gen:4:hex_digit.dout[6]
+HEX4[7] <= dec2hex:circuit_gen:4:hex_digit.dout[7]
+HEX5[0] <= dec2hex:circuit_gen:5:hex_digit.dout[0]
+HEX5[1] <= dec2hex:circuit_gen:5:hex_digit.dout[1]
+HEX5[2] <= dec2hex:circuit_gen:5:hex_digit.dout[2]
+HEX5[3] <= dec2hex:circuit_gen:5:hex_digit.dout[3]
+HEX5[4] <= dec2hex:circuit_gen:5:hex_digit.dout[4]
+HEX5[5] <= dec2hex:circuit_gen:5:hex_digit.dout[5]
+HEX5[6] <= dec2hex:circuit_gen:5:hex_digit.dout[6]
+HEX5[7] <= dec2hex:circuit_gen:5:hex_digit.dout[7]
+
+
+|spaceInvaders2|scoreDisplay:U5|dec_3_8:decoder
+addr[0] => dout.IN1
+addr[0] => dout.IN1
+addr[0] => dout.IN1
+addr[0] => dout.IN1
+addr[0] => dout.IN1
+addr[0] => dout.IN1
+addr[0] => dout.IN1
+addr[0] => dout.IN1
+addr[1] => dout.IN1
+addr[1] => dout.IN1
+addr[1] => dout.IN1
+addr[1] => dout.IN1
+addr[2] => dout.IN0
+addr[2] => dout.IN0
+en => dout.IN1
+en => dout.IN1
+dout[0] <= dout.DB_MAX_OUTPUT_PORT_TYPE
+dout[1] <= dout.DB_MAX_OUTPUT_PORT_TYPE
+dout[2] <= dout.DB_MAX_OUTPUT_PORT_TYPE
+dout[3] <= dout.DB_MAX_OUTPUT_PORT_TYPE
+dout[4] <= dout.DB_MAX_OUTPUT_PORT_TYPE
+dout[5] <= dout.DB_MAX_OUTPUT_PORT_TYPE
+dout[6] <= dout.DB_MAX_OUTPUT_PORT_TYPE
+dout[7] <= dout.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:0:in_reg
+clk => FFD:u0.clk
+clk => FFD:u1.clk
+clk => FFD:u2.clk
+clk => FFD:u3.clk
+reset => FFD:u0.reset
+reset => FFD:u1.reset
+reset => FFD:u2.reset
+reset => FFD:u3.reset
+set => FFD:u0.set
+set => FFD:u1.set
+set => FFD:u2.set
+set => FFD:u3.set
+d[0] => FFD:u0.d
+d[1] => FFD:u1.d
+d[2] => FFD:u2.d
+d[3] => FFD:u3.d
+en => FFD:u0.en
+en => FFD:u1.en
+en => FFD:u2.en
+en => FFD:u3.en
+q[0] <= FFD:u0.q
+q[1] <= FFD:u1.q
+q[2] <= FFD:u2.q
+q[3] <= FFD:u3.q
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:0:in_reg|FFD:u0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:0:in_reg|FFD:u1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:0:in_reg|FFD:u2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:0:in_reg|FFD:u3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:0:out_reg
+clk => FFD:u0.clk
+clk => FFD:u1.clk
+clk => FFD:u2.clk
+clk => FFD:u3.clk
+reset => FFD:u0.reset
+reset => FFD:u1.reset
+reset => FFD:u2.reset
+reset => FFD:u3.reset
+set => FFD:u0.set
+set => FFD:u1.set
+set => FFD:u2.set
+set => FFD:u3.set
+d[0] => FFD:u0.d
+d[1] => FFD:u1.d
+d[2] => FFD:u2.d
+d[3] => FFD:u3.d
+en => FFD:u0.en
+en => FFD:u1.en
+en => FFD:u2.en
+en => FFD:u3.en
+q[0] <= FFD:u0.q
+q[1] <= FFD:u1.q
+q[2] <= FFD:u2.q
+q[3] <= FFD:u3.q
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:0:out_reg|FFD:u0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:0:out_reg|FFD:u1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:0:out_reg|FFD:u2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:0:out_reg|FFD:u3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|dec2hex:\circuit_gen:0:hex_digit
+d[0] => Equal0.IN0
+d[0] => Equal1.IN3
+d[0] => Equal2.IN1
+d[0] => Equal3.IN3
+d[0] => Equal4.IN1
+d[0] => Equal5.IN3
+d[0] => Equal6.IN2
+d[0] => Equal7.IN3
+d[0] => Equal8.IN1
+d[0] => Equal9.IN3
+d[0] => Equal10.IN2
+d[0] => Equal11.IN3
+d[0] => Equal12.IN2
+d[0] => Equal13.IN3
+d[0] => Equal14.IN3
+d[1] => Equal0.IN3
+d[1] => Equal1.IN0
+d[1] => Equal2.IN0
+d[1] => Equal3.IN2
+d[1] => Equal4.IN3
+d[1] => Equal5.IN1
+d[1] => Equal6.IN1
+d[1] => Equal7.IN2
+d[1] => Equal8.IN3
+d[1] => Equal9.IN1
+d[1] => Equal10.IN1
+d[1] => Equal11.IN2
+d[1] => Equal12.IN3
+d[1] => Equal13.IN2
+d[1] => Equal14.IN2
+d[2] => Equal0.IN2
+d[2] => Equal1.IN2
+d[2] => Equal2.IN3
+d[2] => Equal3.IN0
+d[2] => Equal4.IN0
+d[2] => Equal5.IN0
+d[2] => Equal6.IN0
+d[2] => Equal7.IN1
+d[2] => Equal8.IN2
+d[2] => Equal9.IN2
+d[2] => Equal10.IN3
+d[2] => Equal11.IN1
+d[2] => Equal12.IN1
+d[2] => Equal13.IN1
+d[2] => Equal14.IN1
+d[3] => Equal0.IN1
+d[3] => Equal1.IN1
+d[3] => Equal2.IN2
+d[3] => Equal3.IN1
+d[3] => Equal4.IN2
+d[3] => Equal5.IN2
+d[3] => Equal6.IN3
+d[3] => Equal7.IN0
+d[3] => Equal8.IN0
+d[3] => Equal9.IN0
+d[3] => Equal10.IN0
+d[3] => Equal11.IN0
+d[3] => Equal12.IN0
+d[3] => Equal13.IN0
+d[3] => Equal14.IN0
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+dOut[0] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[1] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[2] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[3] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[4] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[5] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[6] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[7] <= <VCC>
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:1:in_reg
+clk => FFD:u0.clk
+clk => FFD:u1.clk
+clk => FFD:u2.clk
+clk => FFD:u3.clk
+reset => FFD:u0.reset
+reset => FFD:u1.reset
+reset => FFD:u2.reset
+reset => FFD:u3.reset
+set => FFD:u0.set
+set => FFD:u1.set
+set => FFD:u2.set
+set => FFD:u3.set
+d[0] => FFD:u0.d
+d[1] => FFD:u1.d
+d[2] => FFD:u2.d
+d[3] => FFD:u3.d
+en => FFD:u0.en
+en => FFD:u1.en
+en => FFD:u2.en
+en => FFD:u3.en
+q[0] <= FFD:u0.q
+q[1] <= FFD:u1.q
+q[2] <= FFD:u2.q
+q[3] <= FFD:u3.q
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:1:in_reg|FFD:u0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:1:in_reg|FFD:u1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:1:in_reg|FFD:u2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:1:in_reg|FFD:u3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:1:out_reg
+clk => FFD:u0.clk
+clk => FFD:u1.clk
+clk => FFD:u2.clk
+clk => FFD:u3.clk
+reset => FFD:u0.reset
+reset => FFD:u1.reset
+reset => FFD:u2.reset
+reset => FFD:u3.reset
+set => FFD:u0.set
+set => FFD:u1.set
+set => FFD:u2.set
+set => FFD:u3.set
+d[0] => FFD:u0.d
+d[1] => FFD:u1.d
+d[2] => FFD:u2.d
+d[3] => FFD:u3.d
+en => FFD:u0.en
+en => FFD:u1.en
+en => FFD:u2.en
+en => FFD:u3.en
+q[0] <= FFD:u0.q
+q[1] <= FFD:u1.q
+q[2] <= FFD:u2.q
+q[3] <= FFD:u3.q
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:1:out_reg|FFD:u0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:1:out_reg|FFD:u1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:1:out_reg|FFD:u2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:1:out_reg|FFD:u3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|dec2hex:\circuit_gen:1:hex_digit
+d[0] => Equal0.IN0
+d[0] => Equal1.IN3
+d[0] => Equal2.IN1
+d[0] => Equal3.IN3
+d[0] => Equal4.IN1
+d[0] => Equal5.IN3
+d[0] => Equal6.IN2
+d[0] => Equal7.IN3
+d[0] => Equal8.IN1
+d[0] => Equal9.IN3
+d[0] => Equal10.IN2
+d[0] => Equal11.IN3
+d[0] => Equal12.IN2
+d[0] => Equal13.IN3
+d[0] => Equal14.IN3
+d[1] => Equal0.IN3
+d[1] => Equal1.IN0
+d[1] => Equal2.IN0
+d[1] => Equal3.IN2
+d[1] => Equal4.IN3
+d[1] => Equal5.IN1
+d[1] => Equal6.IN1
+d[1] => Equal7.IN2
+d[1] => Equal8.IN3
+d[1] => Equal9.IN1
+d[1] => Equal10.IN1
+d[1] => Equal11.IN2
+d[1] => Equal12.IN3
+d[1] => Equal13.IN2
+d[1] => Equal14.IN2
+d[2] => Equal0.IN2
+d[2] => Equal1.IN2
+d[2] => Equal2.IN3
+d[2] => Equal3.IN0
+d[2] => Equal4.IN0
+d[2] => Equal5.IN0
+d[2] => Equal6.IN0
+d[2] => Equal7.IN1
+d[2] => Equal8.IN2
+d[2] => Equal9.IN2
+d[2] => Equal10.IN3
+d[2] => Equal11.IN1
+d[2] => Equal12.IN1
+d[2] => Equal13.IN1
+d[2] => Equal14.IN1
+d[3] => Equal0.IN1
+d[3] => Equal1.IN1
+d[3] => Equal2.IN2
+d[3] => Equal3.IN1
+d[3] => Equal4.IN2
+d[3] => Equal5.IN2
+d[3] => Equal6.IN3
+d[3] => Equal7.IN0
+d[3] => Equal8.IN0
+d[3] => Equal9.IN0
+d[3] => Equal10.IN0
+d[3] => Equal11.IN0
+d[3] => Equal12.IN0
+d[3] => Equal13.IN0
+d[3] => Equal14.IN0
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+dOut[0] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[1] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[2] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[3] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[4] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[5] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[6] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[7] <= <VCC>
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:2:in_reg
+clk => FFD:u0.clk
+clk => FFD:u1.clk
+clk => FFD:u2.clk
+clk => FFD:u3.clk
+reset => FFD:u0.reset
+reset => FFD:u1.reset
+reset => FFD:u2.reset
+reset => FFD:u3.reset
+set => FFD:u0.set
+set => FFD:u1.set
+set => FFD:u2.set
+set => FFD:u3.set
+d[0] => FFD:u0.d
+d[1] => FFD:u1.d
+d[2] => FFD:u2.d
+d[3] => FFD:u3.d
+en => FFD:u0.en
+en => FFD:u1.en
+en => FFD:u2.en
+en => FFD:u3.en
+q[0] <= FFD:u0.q
+q[1] <= FFD:u1.q
+q[2] <= FFD:u2.q
+q[3] <= FFD:u3.q
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:2:in_reg|FFD:u0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:2:in_reg|FFD:u1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:2:in_reg|FFD:u2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:2:in_reg|FFD:u3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:2:out_reg
+clk => FFD:u0.clk
+clk => FFD:u1.clk
+clk => FFD:u2.clk
+clk => FFD:u3.clk
+reset => FFD:u0.reset
+reset => FFD:u1.reset
+reset => FFD:u2.reset
+reset => FFD:u3.reset
+set => FFD:u0.set
+set => FFD:u1.set
+set => FFD:u2.set
+set => FFD:u3.set
+d[0] => FFD:u0.d
+d[1] => FFD:u1.d
+d[2] => FFD:u2.d
+d[3] => FFD:u3.d
+en => FFD:u0.en
+en => FFD:u1.en
+en => FFD:u2.en
+en => FFD:u3.en
+q[0] <= FFD:u0.q
+q[1] <= FFD:u1.q
+q[2] <= FFD:u2.q
+q[3] <= FFD:u3.q
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:2:out_reg|FFD:u0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:2:out_reg|FFD:u1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:2:out_reg|FFD:u2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:2:out_reg|FFD:u3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|dec2hex:\circuit_gen:2:hex_digit
+d[0] => Equal0.IN0
+d[0] => Equal1.IN3
+d[0] => Equal2.IN1
+d[0] => Equal3.IN3
+d[0] => Equal4.IN1
+d[0] => Equal5.IN3
+d[0] => Equal6.IN2
+d[0] => Equal7.IN3
+d[0] => Equal8.IN1
+d[0] => Equal9.IN3
+d[0] => Equal10.IN2
+d[0] => Equal11.IN3
+d[0] => Equal12.IN2
+d[0] => Equal13.IN3
+d[0] => Equal14.IN3
+d[1] => Equal0.IN3
+d[1] => Equal1.IN0
+d[1] => Equal2.IN0
+d[1] => Equal3.IN2
+d[1] => Equal4.IN3
+d[1] => Equal5.IN1
+d[1] => Equal6.IN1
+d[1] => Equal7.IN2
+d[1] => Equal8.IN3
+d[1] => Equal9.IN1
+d[1] => Equal10.IN1
+d[1] => Equal11.IN2
+d[1] => Equal12.IN3
+d[1] => Equal13.IN2
+d[1] => Equal14.IN2
+d[2] => Equal0.IN2
+d[2] => Equal1.IN2
+d[2] => Equal2.IN3
+d[2] => Equal3.IN0
+d[2] => Equal4.IN0
+d[2] => Equal5.IN0
+d[2] => Equal6.IN0
+d[2] => Equal7.IN1
+d[2] => Equal8.IN2
+d[2] => Equal9.IN2
+d[2] => Equal10.IN3
+d[2] => Equal11.IN1
+d[2] => Equal12.IN1
+d[2] => Equal13.IN1
+d[2] => Equal14.IN1
+d[3] => Equal0.IN1
+d[3] => Equal1.IN1
+d[3] => Equal2.IN2
+d[3] => Equal3.IN1
+d[3] => Equal4.IN2
+d[3] => Equal5.IN2
+d[3] => Equal6.IN3
+d[3] => Equal7.IN0
+d[3] => Equal8.IN0
+d[3] => Equal9.IN0
+d[3] => Equal10.IN0
+d[3] => Equal11.IN0
+d[3] => Equal12.IN0
+d[3] => Equal13.IN0
+d[3] => Equal14.IN0
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+dOut[0] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[1] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[2] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[3] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[4] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[5] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[6] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[7] <= <VCC>
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:3:in_reg
+clk => FFD:u0.clk
+clk => FFD:u1.clk
+clk => FFD:u2.clk
+clk => FFD:u3.clk
+reset => FFD:u0.reset
+reset => FFD:u1.reset
+reset => FFD:u2.reset
+reset => FFD:u3.reset
+set => FFD:u0.set
+set => FFD:u1.set
+set => FFD:u2.set
+set => FFD:u3.set
+d[0] => FFD:u0.d
+d[1] => FFD:u1.d
+d[2] => FFD:u2.d
+d[3] => FFD:u3.d
+en => FFD:u0.en
+en => FFD:u1.en
+en => FFD:u2.en
+en => FFD:u3.en
+q[0] <= FFD:u0.q
+q[1] <= FFD:u1.q
+q[2] <= FFD:u2.q
+q[3] <= FFD:u3.q
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:3:in_reg|FFD:u0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:3:in_reg|FFD:u1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:3:in_reg|FFD:u2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:3:in_reg|FFD:u3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:3:out_reg
+clk => FFD:u0.clk
+clk => FFD:u1.clk
+clk => FFD:u2.clk
+clk => FFD:u3.clk
+reset => FFD:u0.reset
+reset => FFD:u1.reset
+reset => FFD:u2.reset
+reset => FFD:u3.reset
+set => FFD:u0.set
+set => FFD:u1.set
+set => FFD:u2.set
+set => FFD:u3.set
+d[0] => FFD:u0.d
+d[1] => FFD:u1.d
+d[2] => FFD:u2.d
+d[3] => FFD:u3.d
+en => FFD:u0.en
+en => FFD:u1.en
+en => FFD:u2.en
+en => FFD:u3.en
+q[0] <= FFD:u0.q
+q[1] <= FFD:u1.q
+q[2] <= FFD:u2.q
+q[3] <= FFD:u3.q
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:3:out_reg|FFD:u0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:3:out_reg|FFD:u1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:3:out_reg|FFD:u2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:3:out_reg|FFD:u3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|dec2hex:\circuit_gen:3:hex_digit
+d[0] => Equal0.IN0
+d[0] => Equal1.IN3
+d[0] => Equal2.IN1
+d[0] => Equal3.IN3
+d[0] => Equal4.IN1
+d[0] => Equal5.IN3
+d[0] => Equal6.IN2
+d[0] => Equal7.IN3
+d[0] => Equal8.IN1
+d[0] => Equal9.IN3
+d[0] => Equal10.IN2
+d[0] => Equal11.IN3
+d[0] => Equal12.IN2
+d[0] => Equal13.IN3
+d[0] => Equal14.IN3
+d[1] => Equal0.IN3
+d[1] => Equal1.IN0
+d[1] => Equal2.IN0
+d[1] => Equal3.IN2
+d[1] => Equal4.IN3
+d[1] => Equal5.IN1
+d[1] => Equal6.IN1
+d[1] => Equal7.IN2
+d[1] => Equal8.IN3
+d[1] => Equal9.IN1
+d[1] => Equal10.IN1
+d[1] => Equal11.IN2
+d[1] => Equal12.IN3
+d[1] => Equal13.IN2
+d[1] => Equal14.IN2
+d[2] => Equal0.IN2
+d[2] => Equal1.IN2
+d[2] => Equal2.IN3
+d[2] => Equal3.IN0
+d[2] => Equal4.IN0
+d[2] => Equal5.IN0
+d[2] => Equal6.IN0
+d[2] => Equal7.IN1
+d[2] => Equal8.IN2
+d[2] => Equal9.IN2
+d[2] => Equal10.IN3
+d[2] => Equal11.IN1
+d[2] => Equal12.IN1
+d[2] => Equal13.IN1
+d[2] => Equal14.IN1
+d[3] => Equal0.IN1
+d[3] => Equal1.IN1
+d[3] => Equal2.IN2
+d[3] => Equal3.IN1
+d[3] => Equal4.IN2
+d[3] => Equal5.IN2
+d[3] => Equal6.IN3
+d[3] => Equal7.IN0
+d[3] => Equal8.IN0
+d[3] => Equal9.IN0
+d[3] => Equal10.IN0
+d[3] => Equal11.IN0
+d[3] => Equal12.IN0
+d[3] => Equal13.IN0
+d[3] => Equal14.IN0
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+dOut[0] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[1] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[2] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[3] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[4] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[5] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[6] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[7] <= <VCC>
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:4:in_reg
+clk => FFD:u0.clk
+clk => FFD:u1.clk
+clk => FFD:u2.clk
+clk => FFD:u3.clk
+reset => FFD:u0.reset
+reset => FFD:u1.reset
+reset => FFD:u2.reset
+reset => FFD:u3.reset
+set => FFD:u0.set
+set => FFD:u1.set
+set => FFD:u2.set
+set => FFD:u3.set
+d[0] => FFD:u0.d
+d[1] => FFD:u1.d
+d[2] => FFD:u2.d
+d[3] => FFD:u3.d
+en => FFD:u0.en
+en => FFD:u1.en
+en => FFD:u2.en
+en => FFD:u3.en
+q[0] <= FFD:u0.q
+q[1] <= FFD:u1.q
+q[2] <= FFD:u2.q
+q[3] <= FFD:u3.q
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:4:in_reg|FFD:u0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:4:in_reg|FFD:u1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:4:in_reg|FFD:u2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:4:in_reg|FFD:u3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:4:out_reg
+clk => FFD:u0.clk
+clk => FFD:u1.clk
+clk => FFD:u2.clk
+clk => FFD:u3.clk
+reset => FFD:u0.reset
+reset => FFD:u1.reset
+reset => FFD:u2.reset
+reset => FFD:u3.reset
+set => FFD:u0.set
+set => FFD:u1.set
+set => FFD:u2.set
+set => FFD:u3.set
+d[0] => FFD:u0.d
+d[1] => FFD:u1.d
+d[2] => FFD:u2.d
+d[3] => FFD:u3.d
+en => FFD:u0.en
+en => FFD:u1.en
+en => FFD:u2.en
+en => FFD:u3.en
+q[0] <= FFD:u0.q
+q[1] <= FFD:u1.q
+q[2] <= FFD:u2.q
+q[3] <= FFD:u3.q
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:4:out_reg|FFD:u0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:4:out_reg|FFD:u1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:4:out_reg|FFD:u2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:4:out_reg|FFD:u3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|dec2hex:\circuit_gen:4:hex_digit
+d[0] => Equal0.IN0
+d[0] => Equal1.IN3
+d[0] => Equal2.IN1
+d[0] => Equal3.IN3
+d[0] => Equal4.IN1
+d[0] => Equal5.IN3
+d[0] => Equal6.IN2
+d[0] => Equal7.IN3
+d[0] => Equal8.IN1
+d[0] => Equal9.IN3
+d[0] => Equal10.IN2
+d[0] => Equal11.IN3
+d[0] => Equal12.IN2
+d[0] => Equal13.IN3
+d[0] => Equal14.IN3
+d[1] => Equal0.IN3
+d[1] => Equal1.IN0
+d[1] => Equal2.IN0
+d[1] => Equal3.IN2
+d[1] => Equal4.IN3
+d[1] => Equal5.IN1
+d[1] => Equal6.IN1
+d[1] => Equal7.IN2
+d[1] => Equal8.IN3
+d[1] => Equal9.IN1
+d[1] => Equal10.IN1
+d[1] => Equal11.IN2
+d[1] => Equal12.IN3
+d[1] => Equal13.IN2
+d[1] => Equal14.IN2
+d[2] => Equal0.IN2
+d[2] => Equal1.IN2
+d[2] => Equal2.IN3
+d[2] => Equal3.IN0
+d[2] => Equal4.IN0
+d[2] => Equal5.IN0
+d[2] => Equal6.IN0
+d[2] => Equal7.IN1
+d[2] => Equal8.IN2
+d[2] => Equal9.IN2
+d[2] => Equal10.IN3
+d[2] => Equal11.IN1
+d[2] => Equal12.IN1
+d[2] => Equal13.IN1
+d[2] => Equal14.IN1
+d[3] => Equal0.IN1
+d[3] => Equal1.IN1
+d[3] => Equal2.IN2
+d[3] => Equal3.IN1
+d[3] => Equal4.IN2
+d[3] => Equal5.IN2
+d[3] => Equal6.IN3
+d[3] => Equal7.IN0
+d[3] => Equal8.IN0
+d[3] => Equal9.IN0
+d[3] => Equal10.IN0
+d[3] => Equal11.IN0
+d[3] => Equal12.IN0
+d[3] => Equal13.IN0
+d[3] => Equal14.IN0
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+dOut[0] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[1] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[2] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[3] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[4] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[5] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[6] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[7] <= <VCC>
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:5:in_reg
+clk => FFD:u0.clk
+clk => FFD:u1.clk
+clk => FFD:u2.clk
+clk => FFD:u3.clk
+reset => FFD:u0.reset
+reset => FFD:u1.reset
+reset => FFD:u2.reset
+reset => FFD:u3.reset
+set => FFD:u0.set
+set => FFD:u1.set
+set => FFD:u2.set
+set => FFD:u3.set
+d[0] => FFD:u0.d
+d[1] => FFD:u1.d
+d[2] => FFD:u2.d
+d[3] => FFD:u3.d
+en => FFD:u0.en
+en => FFD:u1.en
+en => FFD:u2.en
+en => FFD:u3.en
+q[0] <= FFD:u0.q
+q[1] <= FFD:u1.q
+q[2] <= FFD:u2.q
+q[3] <= FFD:u3.q
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:5:in_reg|FFD:u0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:5:in_reg|FFD:u1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:5:in_reg|FFD:u2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:5:in_reg|FFD:u3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:5:out_reg
+clk => FFD:u0.clk
+clk => FFD:u1.clk
+clk => FFD:u2.clk
+clk => FFD:u3.clk
+reset => FFD:u0.reset
+reset => FFD:u1.reset
+reset => FFD:u2.reset
+reset => FFD:u3.reset
+set => FFD:u0.set
+set => FFD:u1.set
+set => FFD:u2.set
+set => FFD:u3.set
+d[0] => FFD:u0.d
+d[1] => FFD:u1.d
+d[2] => FFD:u2.d
+d[3] => FFD:u3.d
+en => FFD:u0.en
+en => FFD:u1.en
+en => FFD:u2.en
+en => FFD:u3.en
+q[0] <= FFD:u0.q
+q[1] <= FFD:u1.q
+q[2] <= FFD:u2.q
+q[3] <= FFD:u3.q
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:5:out_reg|FFD:u0
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:5:out_reg|FFD:u1
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:5:out_reg|FFD:u2
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|reg_4bit:\circuit_gen:5:out_reg|FFD:u3
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|spaceInvaders2|scoreDisplay:U5|dec2hex:\circuit_gen:5:hex_digit
+d[0] => Equal0.IN0
+d[0] => Equal1.IN3
+d[0] => Equal2.IN1
+d[0] => Equal3.IN3
+d[0] => Equal4.IN1
+d[0] => Equal5.IN3
+d[0] => Equal6.IN2
+d[0] => Equal7.IN3
+d[0] => Equal8.IN1
+d[0] => Equal9.IN3
+d[0] => Equal10.IN2
+d[0] => Equal11.IN3
+d[0] => Equal12.IN2
+d[0] => Equal13.IN3
+d[0] => Equal14.IN3
+d[1] => Equal0.IN3
+d[1] => Equal1.IN0
+d[1] => Equal2.IN0
+d[1] => Equal3.IN2
+d[1] => Equal4.IN3
+d[1] => Equal5.IN1
+d[1] => Equal6.IN1
+d[1] => Equal7.IN2
+d[1] => Equal8.IN3
+d[1] => Equal9.IN1
+d[1] => Equal10.IN1
+d[1] => Equal11.IN2
+d[1] => Equal12.IN3
+d[1] => Equal13.IN2
+d[1] => Equal14.IN2
+d[2] => Equal0.IN2
+d[2] => Equal1.IN2
+d[2] => Equal2.IN3
+d[2] => Equal3.IN0
+d[2] => Equal4.IN0
+d[2] => Equal5.IN0
+d[2] => Equal6.IN0
+d[2] => Equal7.IN1
+d[2] => Equal8.IN2
+d[2] => Equal9.IN2
+d[2] => Equal10.IN3
+d[2] => Equal11.IN1
+d[2] => Equal12.IN1
+d[2] => Equal13.IN1
+d[2] => Equal14.IN1
+d[3] => Equal0.IN1
+d[3] => Equal1.IN1
+d[3] => Equal2.IN2
+d[3] => Equal3.IN1
+d[3] => Equal4.IN2
+d[3] => Equal5.IN2
+d[3] => Equal6.IN3
+d[3] => Equal7.IN0
+d[3] => Equal8.IN0
+d[3] => Equal9.IN0
+d[3] => Equal10.IN0
+d[3] => Equal11.IN0
+d[3] => Equal12.IN0
+d[3] => Equal13.IN0
+d[3] => Equal14.IN0
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+clear => dOut.OUTPUTSELECT
+dOut[0] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[1] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[2] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[3] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[4] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[5] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[6] <= dOut.DB_MAX_OUTPUT_PORT_TYPE
+dOut[7] <= <VCC>
+
+
+|spaceInvaders2|scoreDisplay:U5|FFD:clear_reg
+CLK => Q~reg0.CLK
+RESET => Q~reg0.ACLR
+RESET => Q.IN0
+SET => Q.IN1
+D => Q~reg0.DATAIN
+EN => Q~reg0.ENA
+Q <= Q~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+

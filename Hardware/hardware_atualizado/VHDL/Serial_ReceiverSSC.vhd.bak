@@ -1,0 +1,85 @@
+library ieee;
+use ieee.std_logic_1164.all;
+
+entity Serial_ReceiverSSC is
+Port(
+--Input Ports
+	SDX   : in std_logic;
+	SCLK  : in std_logic;
+	SS    : in std_logic;
+	accept: in std_logic;
+	reset : in std_logic;
+	clk   : in std_logic;
+--Output Ports
+	D    : out std_logic_vector(6 downto 0);
+	DXval: out std_logic
+	);
+end Serial_ReceiverSSC;
+
+architecture structural of Serial_ReceiverSSC is 
+component Serial_Control is
+port(
+--Input ports
+  SS: in std_logic;
+  accept: in std_logic;
+  pflag: in std_logic;
+  dflag: in std_logic;
+  RXerror: in std_logic;
+  reset: in std_logic;
+  clk: in std_logic;
+--Output port
+  WR: out std_logic;
+  init : out std_logic;
+  DXval : out std_logic
+  );
+end component;
+
+component Parity_Check is
+Port(
+--Input Ports
+	data  : in std_logic;	
+	CLK   : in std_logic;
+	init  : in std_logic;
+--Output Ports
+	error : out std_logic
+	);
+end component;
+
+component SHIFT_REG_SSC is
+port
+    (
+	 --in
+	 data: in std_logic;	
+	 SCLK: in std_logic;
+	 enableShift: in std_logic;
+	 Reset:       in std_logic;
+	 --out
+	 D: out std_logic_vector (6 downto 0)
+	 );
+end component;
+
+component COUNTER is
+Port(
+--Input Ports
+	SCLK  : in std_logic;
+	DataIn: in std_logic_vector (3 downto 0);
+	clear: in std_logic;
+	reset: in std_logic;
+--Output Ports
+	Q  : out std_logic_vector (3 downto 0)
+	);
+end component; 
+
+SIGNAL spflag: std_logic;
+SIGNAL sdflag: std_logic;
+SIGNAL sRXerror: std_logic;
+SIGNAL sWR     : std_logic;
+SIGNAL sInit   : std_logic; 
+
+begin
+
+U1: Serial_Control port map (SS => SS, accept => accept, pflag =>spflag,dflag => sdflag, RXerror=> sRXerror, reset=> reset, clk => clk, WR => sWR, init=> sInit,DXval=> DXval);
+U2: Parity_Check   port map (data=>SDX, CLK  => clk, init=> sInit, error => sRXerror);
+U3: SHIFT_REG_SSC  port map (data=>SDX, SCLK=> SCLK, enableShift=> sWR, Reset=> reset, D=> D );
+
+end structural;
